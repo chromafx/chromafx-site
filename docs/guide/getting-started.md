@@ -3,7 +3,7 @@
 Install the meta-package and start with `Image.Load` / `Mutate` / `Clone` / `Save`.
 
 ::: tip 0.x line
-Current line is **0.6.6** on NuGet (tag-only releases). API may still change before 1.0. See the [library changelog](https://github.com/chromafx/chromafx/blob/master/CHANGELOG.md).
+Current line is **0.6.7** on NuGet (tag-only releases). API may still change before 1.0. See the [library changelog](https://github.com/chromafx/chromafx/blob/master/CHANGELOG.md).
 :::
 
 ## Install
@@ -42,7 +42,7 @@ Image.Load("input.png")
 | Web-safe / CGA / EGA / VGA DAC quantize | `ChromaFx.Retro` (opt-in; [details](./filters#retro-package)) |
 | WebP / AVIF / JPEG XL | `ChromaFx.Native` (opt-in; [details](./formats#webp-avif-and-jpeg-xl)) |
 
-Prefer `ChromaFx` for new apps. Pull Core / IO / Processing separately when you want a smaller graph. Add `ChromaFx.PixelArt` for pixel-art upscaling or rotation, `ChromaFx.Retro` for retro palettes, and `ChromaFx.Native` for still WebP, AVIF, or JPEG XL. Animated native decode is Unreleased (next Native cut); animated encode is not yet supported.
+Prefer `ChromaFx` for new apps. Pull Core / IO / Processing separately when you want a smaller graph. Add `ChromaFx.PixelArt` for pixel-art upscaling or rotation, `ChromaFx.Retro` for retro palettes, and `ChromaFx.Native` for WebP, AVIF, or JPEG XL ([still + animated](./formats#webp-avif-and-jpeg-xl)).
 
 ## Next
 

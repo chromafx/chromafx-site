@@ -1,6 +1,6 @@
 # Packages
 
-Current NuGet line is **0.6.6** (published from version tags only). SemVer 0.x may still change before 1.0.
+Current NuGet line is **0.6.7** (published from version tags only). SemVer 0.x may still change before 1.0.
 
 | Package | Role | NuGet |
 |---------|------|-------|
@@ -10,7 +10,7 @@ Current NuGet line is **0.6.6** (published from version tags only). SemVer 0.x m
 | **ChromaFx.Processing** | Filters and Mutate/Clone (`Curves`, `Perspective`, …) | [ChromaFx.Processing](https://www.nuget.org/packages/ChromaFx.Processing/) |
 | **ChromaFx.PixelArt** | Opt-in Scale2x / Scale3x / Hq2x–4x / CleanEdge / Eagle / SaI and `RotateSprite` / `CleanEdgeRotate` (not in the meta-package) | [ChromaFx.PixelArt](https://www.nuget.org/packages/ChromaFx.PixelArt/) |
 | **ChromaFx.Retro** | Opt-in retro palettes + Millennium / classic FX / plasma / fire (not in the meta-package) | [ChromaFx.Retro](https://www.nuget.org/packages/ChromaFx.Retro/) |
-| **ChromaFx.Native** | Opt-in still WebP, AVIF, and JPEG XL (not in the meta-package; animated decode Unreleased) | [ChromaFx.Native](https://www.nuget.org/packages/ChromaFx.Native/) |
+| **ChromaFx.Native** | Opt-in WebP, AVIF, and JPEG XL still + animated (not in the meta-package; [details](./formats#webp-avif-and-jpeg-xl)) | [ChromaFx.Native](https://www.nuget.org/packages/ChromaFx.Native/) |
 
 All packages target **net10.0** and ship under Apache 2.0.
 
@@ -30,7 +30,7 @@ dotnet add package ChromaFx.PixelArt
 # retro palettes (opt-in; not included in ChromaFx)
 dotnet add package ChromaFx.Retro
 
-# still WebP / AVIF / JPEG XL (opt-in; not included in ChromaFx)
+# WebP / AVIF / JPEG XL (opt-in; not included in ChromaFx)
 dotnet add package ChromaFx.Native
 ```
 

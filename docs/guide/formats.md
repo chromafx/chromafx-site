@@ -1,6 +1,6 @@
 # Formats & encoders
 
-Current NuGet line is **0.6.6** (published from version tags only). SemVer 0.x may still change before 1.0.
+Current NuGet line is **0.6.7** (published from version tags only). SemVer 0.x may still change before 1.0.
 
 Built-in managed codecs: **BMP**, **PNG**, **JPEG**, **GIF** (including animation), **TGA**, **TIFF** (first page), and **ICO**.
 
@@ -53,10 +53,10 @@ JPEG, PNG, TIFF, and WebP decode read orientation tag 274 and bake values 1–8 
 
 ## WebP, AVIF, and JPEG XL
 
-Opt-in [`ChromaFx.Native`](./packages) registers WebP, AVIF, and JPEG XL when the package is referenced. Their ids are `NativeFormats.WebP`, `Avif`, and `JpegXl` (`webp`, `avif`, `jxl`), not members of `ManagedFormats`. Still decode/encode is on NuGet **0.6.6**.
+Opt-in [`ChromaFx.Native`](./packages) registers WebP, AVIF, and JPEG XL when the package is referenced. Their ids are `NativeFormats.WebP`, `Avif`, and `JpegXl` (`webp`, `avif`, `jxl`), not members of `ManagedFormats`. Still and animated IO ship on NuGet **0.6.7**.
 
-::: tip Unreleased
-Animated **decode** (`Animation.Load`; `Image.Load` → frame 0) is in the library tree and ships on the next Native cut. Animated **encode** is not supported yet (use GIF to write animations). On NuGet **0.6.6**, animated WebP/AVIF/JPEG XL still throw `NotSupportedException`.
+::: tip 0.6.7
+Animated decode and encode (`Animation.Load` / `Save`; `Image.Load` → frame 0; typed `IAnimationEncoder` on `WebPEncoder` / `AvifEncoder` / `JxlEncoder`).
 :::
 
 ```csharp
@@ -89,6 +89,9 @@ Implement `IImageFormat` / `IAnimationFormat` and give it an `ImageFormatKey`. `
 var anim = Animation.Load("rings.gif");
 await anim.SaveAsync("out.gif");
 anim.Save("frame0.png"); // non-animation extension → first frame as still
+
+var webpAnim = Animation.Load("clip.webp");
+webpAnim.Save("out.webp", new WebPEncoder { Quality = 75 });
 ```
 
-With `ChromaFx.Native`, animated WebP / AVIF / JPEG XL also load through `Animation.Load` once the Unreleased native cut ships (see tip above). Until then, use GIF for animation IO on NuGet **0.6.6**.
+Managed GIF plus Native WebP/AVIF/JPEG XL all support `Animation.Load` / `Save` on NuGet **0.6.7**.
