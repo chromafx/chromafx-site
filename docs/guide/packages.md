@@ -30,7 +30,7 @@ dotnet add package ChromaFx.PixelArt
 # retro palettes (opt-in; not included in ChromaFx)
 dotnet add package ChromaFx.Retro
 
-# WebP / AVIF / JPEG XL (opt-in; not included in ChromaFx)
+# WebP / AVIF / JPEG XL still + animated (opt-in; not included in ChromaFx)
 dotnet add package ChromaFx.Native
 ```
 

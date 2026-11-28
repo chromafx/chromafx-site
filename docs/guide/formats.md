@@ -53,11 +53,7 @@ JPEG, PNG, TIFF, and WebP decode read orientation tag 274 and bake values 1–8 
 
 ## WebP, AVIF, and JPEG XL
 
-Opt-in [`ChromaFx.Native`](./packages) registers WebP, AVIF, and JPEG XL when the package is referenced. Their ids are `NativeFormats.WebP`, `Avif`, and `JpegXl` (`webp`, `avif`, `jxl`), not members of `ManagedFormats`. Still and animated IO ship on NuGet **0.6.7**.
-
-::: tip 0.6.7
-Animated decode and encode (`Animation.Load` / `Save`; `Image.Load` → frame 0; typed `IAnimationEncoder` on `WebPEncoder` / `AvifEncoder` / `JxlEncoder`).
-:::
+Opt-in [`ChromaFx.Native`](./packages) registers WebP, AVIF, and JPEG XL when the package is referenced. Their ids are `NativeFormats.WebP`, `Avif`, and `JpegXl` (`webp`, `avif`, `jxl`), not members of `ManagedFormats`. Still and animated IO are on NuGet **0.6.7+** (`Animation.Load` / `Save`; `Image.Load` → frame 0; typed `IAnimationEncoder` on the Native encoders).
 
 ```csharp
 using ChromaFx.Native;
@@ -86,6 +82,8 @@ Implement `IImageFormat` / `IAnimationFormat` and give it an `ImageFormatKey`. `
 `RepeatCount`: `0` = loop forever, `1` = play once, `N` = play N times. GIF encode writes a NETSCAPE 2.0 block when not `1`.
 
 ```csharp
+using ChromaFx.Native.Encoders;
+
 var anim = Animation.Load("rings.gif");
 await anim.SaveAsync("out.gif");
 anim.Save("frame0.png"); // non-animation extension → first frame as still
@@ -94,4 +92,4 @@ var webpAnim = Animation.Load("clip.webp");
 webpAnim.Save("out.webp", new WebPEncoder { Quality = 75 });
 ```
 
-Managed GIF plus Native WebP/AVIF/JPEG XL all support `Animation.Load` / `Save` on NuGet **0.6.7**.
+GIF and Native WebP/AVIF/JPEG XL all support `Animation.Load` / `Save`.

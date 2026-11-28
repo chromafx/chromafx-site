@@ -40,7 +40,7 @@ Image.Load("input.png")
 | `Mutate` / `Clone`, filters | `ChromaFx.Processing` |
 | Scale2x / Scale3x / Hq2x–4x / CleanEdge / Eagle / SaI / `RotateSprite` / `CleanEdgeRotate` | `ChromaFx.PixelArt` (opt-in; [details](./filters#pixelart-package)) |
 | Web-safe / CGA / EGA / VGA DAC quantize | `ChromaFx.Retro` (opt-in; [details](./filters#retro-package)) |
-| WebP / AVIF / JPEG XL | `ChromaFx.Native` (opt-in; [details](./formats#webp-avif-and-jpeg-xl)) |
+| WebP / AVIF / JPEG XL (still + animated) | `ChromaFx.Native` (opt-in; [details](./formats#webp-avif-and-jpeg-xl)) |
 
 Prefer `ChromaFx` for new apps. Pull Core / IO / Processing separately when you want a smaller graph. Add `ChromaFx.PixelArt` for pixel-art upscaling or rotation, `ChromaFx.Retro` for retro palettes, and `ChromaFx.Native` for WebP, AVIF, or JPEG XL ([still + animated](./formats#webp-avif-and-jpeg-xl)).
 
