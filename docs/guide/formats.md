@@ -4,10 +4,6 @@ Current NuGet line is **0.6.7** (published from version tags only). SemVer 0.x m
 
 Built-in managed codecs: **BMP**, **PNG**, **JPEG**, **GIF** (including animation), **TGA**, **TIFF** (first page), and **ICO**.
 
-::: tip 0.6.4
-Multi-size **ICO** encode, TIFF **Deflate** encode option, `ManagedFormats` rename, and native **win-arm64** RIDs.
-:::
-
 ## Loading
 
 ```csharp
@@ -47,8 +43,10 @@ GIF still/animation encode builds its palette with the shared Core `Octree` (sam
 
 JPEG, PNG, TIFF, and WebP decode read orientation tag 274 and bake values 1–8 into the pixels, so a phone photo loads upright.
 
-::: tip 0.6.5
-`Image.Metadata` holds optional EXIF (raw TIFF IFD) and XMP. JPEG and PNG decode populate it; encode writes it back with orientation forced to **1** (pixels stay upright). Assign `image.Metadata.Exif` / `Xmp` before save to inject. TIFF/WebP/AVIF/JPEG XL do not round-trip this bag yet.
+`Image.Metadata` holds optional EXIF (raw TIFF IFD) and XMP. JPEG and PNG decode populate it; encode writes it back with orientation forced to **1** (pixels stay upright). Assign `image.Metadata.Exif` / `Xmp` before save to inject.
+
+::: tip Unreleased
+TIFF also round-trips the EXIF·XMP bag (orientation forced to **1**). WebP/AVIF/JPEG XL still do not.
 :::
 
 ## WebP, AVIF, and JPEG XL

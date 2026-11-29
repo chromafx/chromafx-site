@@ -2,10 +2,6 @@
 
 Most filters implement `IFilter` (`ChromaFx.Processing.Filters`) and run through `Mutate` / `Clone`. Prefer fluent helpers when they exist; otherwise `Apply(new SomeFilter(...))`. Resize kernels take `ResamplingFilter` (`…Filters.Resampling`).
 
-::: tip 0.6.5
-`Curves(black?, mid?, white?)` — master RGB tone curve; `Perspective(horizontal?, vertical?)` — trapezoid warp. See the library [changelog](https://github.com/chromafx/chromafx/blob/master/CHANGELOG.md).
-:::
-
 ## Fluent helpers
 
 On `IImageProcessingContext`:
@@ -95,10 +91,6 @@ Opt-in [`ChromaFx.Retro`](./packages) is **not** in the meta-package. After `dot
 | Fractal noise overlay | `FractalNoise(strength?, frequency?, seed?, octaves?)` |
 | Plasma | `Plasma(strength?, scale?, time?)` |
 | Fire | `Fire(strength?, seed?, cooling?, imageInfluence?)` — demoscene fire; optional `imageInfluence` (0 = classic RNG sparks, 1 = luma-seeded heat) |
-
-::: tip 0.6.6
-`Fire` optional `imageInfluence` (0–1): luma-seeds bottom sparks and gates upward heat so flames follow the photo. Default `0` keeps classic RNG-only fire.
-:::
 
 Alpha is preserved on palette snaps. Optional ordered dither: Core `OrderedDitherMethod.None` (default), `Bayer4x4`, `Bayer8x8`; `strength` ~0.3–0.6 is typical (Retro bias scale ~±127.5 at strength 1). Adaptive `Quantize` uses Processing `DitherMethod` (adds Floyd–Steinberg) with a milder Bayer scale (~±32). `JpegBlocks` is a fun NxN crush, not a DCT codec.
 

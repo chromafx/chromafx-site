@@ -24,9 +24,7 @@ See the [filters catalog](./filters) for the full list.
 
 ## Image similarity
 
-::: tip 0.6.5
-`ImageSimilarity` and `ColorDifference` (see the library [changelog](https://github.com/chromafx/chromafx/blob/master/CHANGELOG.md)). Same-size metrics; alpha ignored; not an `IFilter`.
-:::
+`ImageSimilarity` and `ColorDifference` compare same-size images (alpha ignored; not an `IFilter`).
 
 ```csharp
 var mse = ImageSimilarity.Mse(a, b);
@@ -49,6 +47,10 @@ Opt-in [`ChromaFx.PixelArt`](./packages) (Scale2x / Scale3x / Hq2x–4x / CleanE
 Adaptive palette: `Quantize(maxColors, dither?)` (shared Core octree; `DitherMethod` Bayer / Floyd–Steinberg). Fixed retro palettes: opt-in [`ChromaFx.Retro`](./packages) (`WebSafeQuantize`, `CgaQuantize`, … with Core `OrderedDitherMethod`) — see the [filters guide](./filters#retro-package).
 
 ## Terminal art
+
+::: tip Unreleased
+Sixel (`SixelGraphics.FromImage`) and live cell-aspect probing (`TerminalCellMetrics` → auto `CharacterAspect`) are on master only until the next NuGet cut. Preferred ladder: Kitty → iTerm2 → Sixel → ANSI → ASCII.
+:::
 
 `ChromaFx.Processing.Terminal` renders images for TUIs (album-art panels, previews). The meta-package injects this namespace automatically.
 
