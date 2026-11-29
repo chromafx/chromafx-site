@@ -41,12 +41,12 @@ GIF still/animation encode builds its palette with the shared Core `Octree` (sam
 
 `TgaEncoder` writes uncompressed 32-bit top-left TGA (`.tga`, `.targa`). Decode reads raw and RLE images: 8-bit indexed or greyscale, and 15/16/24/32-bit truecolor, including a bottom-left origin. `TiffEncoder` writes little-endian 8-bit RGBA (`.tif`, `.tiff`); set `Compression` to `TiffCompression.None` (default) or `Deflate`. Decode reads the first IFD only: bilevel, greyscale, palette, or RGB, with optional alpha on greyscale and RGB, 1/4/8 bits per sample, chunky strips or tiles, uncompressed, PackBits, LZW, or Deflate (horizontal differencing on LZW and Deflate). BigTIFF, JPEG-in-TIFF, CMYK, 16-bit, float, and planar images are rejected. `IcoEncoder` writes PNG image(s), each at most 256×256 (`.ico`); use `Encode(stream, images)` for multi-size icons. Decode uses the largest directory entry: a PNG payload, or an uncompressed 1/4/8/24/32-bit BMP plus its AND mask.
 
-JPEG, PNG, TIFF, and WebP decode read orientation tag 274 and bake values 1–8 into the pixels, so a phone photo loads upright.
+JPEG, PNG, TIFF, WebP, and AVIF decode read orientation tag 274 (AVIF also maps lone `irot`/`imir`) and bake values 1–8 into the pixels, so a phone photo loads upright. JPEG XL relies on libjxl’s built-in reorientation.
 
 `Image.Metadata` holds optional EXIF (raw TIFF IFD) and XMP. JPEG and PNG decode populate it; encode writes it back with orientation forced to **1** (pixels stay upright). Assign `image.Metadata.Exif` / `Xmp` before save to inject.
 
 ::: tip Unreleased
-TIFF and WebP also round-trip the EXIF·XMP bag (orientation forced to **1**). AVIF/JPEG XL still do not.
+TIFF, WebP, AVIF, and JPEG XL also round-trip the still EXIF·XMP bag (orientation forced to **1**). Animated Native encodes stay pixels-only.
 :::
 
 ## WebP, AVIF, and JPEG XL
