@@ -23,6 +23,12 @@ ChromaFx removed several Structure.Sketching-era APIs. Prefer `Mutate` / `Clone`
 | Public format types as the only API | Prefer `ImageFormats` / typed encoders (`BmpFormat` etc. remain public for advanced use) |
 | `Temperature` | `KelvinTint` (same Helland math; illuminant tint, not white balance). Pair with `Tint` for green↔magenta. Use `WhiteBalance` / `AutoWhiteBalance` for photographic correction. |
 
+### PixelArt helpers (Unreleased)
+
+| Removed / old | Use instead |
+|---------------|-------------|
+| `Scale2xHelpers.ApplyPasses(image, passCount)` | `PixelArt2xHelpers.ApplyPasses(image, PixelArt2xAlgorithm.Scale2x, passCount)` |
+
 ### 0.6.4 dither renames
 
 | Removed / old | Use instead |

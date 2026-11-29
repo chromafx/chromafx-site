@@ -2,6 +2,10 @@
 
 Current NuGet line is **0.6.7** (published from version tags only). SemVer 0.x may still change before 1.0.
 
+### API stability (0.x)
+
+Soft freeze — not a 1.0 promise. Prefer a boring surface: Mutate/Clone, `Image`/`Animation` Load·Save, `ImageFormats` + typed encoders, and fluent filters are **intended-stable**. Still evolving: `Image.Metadata`, Terminal/HtmlArt, concrete `*Format` / filter `*Base` types, and low-level quant/numerics. Bugfixes and bit-compatible perf anytime; justified breaks before 1.0 get a [migration](./migration) note.
+
 | Package | Role | NuGet |
 |---------|------|-------|
 | **ChromaFx** | Meta-package (`Core` + `IO` + `Processing`) | [ChromaFx](https://www.nuget.org/packages/ChromaFx/) |
