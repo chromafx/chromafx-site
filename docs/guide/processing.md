@@ -73,22 +73,23 @@ var ansi = cover.ToAnsiArt(new AnsiArtOptions
 | Option | Notes |
 |--------|--------|
 | `SizeMode` | `Fit` (default) or `Exact` letterbox (requires both maxima) |
-| `CharacterAspect` | `0` = auto → `2` (typical monospace cell height/width); half-block `▀` still uses `2` |
+| `CharacterAspect` | `0` = auto: probe cell height÷width (`TerminalCellMetrics`), else `2`; ASCII also ×`AsciiGlyphAspectBias` (1.05); half-block `▀` uses the cell ratio only |
 | `UseHalfBlocks` | ANSI only; `▀` with FG+BG (default) or `█` with FG |
 | `ColorMode` | ANSI `TrueColor` or `Ansi256` |
 | `Invert` / `Characters` | ASCII ramp; Invert also picks black bg when `BackgroundColor` is unset |
 
 For frequent redraws, reuse a `StringBuilder` with `AppendAsciiArt` / `AppendAnsiArt` (or `Write*Art` into an `IBufferWriter<char>`) instead of allocating a new string each time.
 
-Inline images (Kitty / iTerm2):
+Inline images (Kitty / iTerm2 / Sixel):
 
 ```csharp
 var png = image.ToByteArray(ManagedFormats.Png);
 Console.Write(KittyGraphics.FromPng(png, columns: 24, rows: 12));
 // or ITerm2InlineImage.FromPng(png, ...)
+// or SixelGraphics.FromImage(image, maxWidth: 240, maxHeight: 240)
 ```
 
-Use `TerminalImageCapabilities.Detect()` to choose a protocol.
+Use `TerminalImageCapabilities.Detect()` to choose a protocol (Kitty → iTerm2 → Sixel → ANSI → ASCII).
 
 ## HTML art
 

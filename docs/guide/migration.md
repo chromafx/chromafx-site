@@ -23,6 +23,13 @@ ChromaFx removed several Structure.Sketching-era APIs. Prefer `Mutate` / `Clone`
 | Public format types as the only API | Prefer `ImageFormats` / typed encoders (`BmpFormat` etc. remain public for advanced use) |
 | `Temperature` | `KelvinTint` (same Helland math; illuminant tint, not white balance). Pair with `Tint` for green↔magenta. Use `WhiteBalance` / `AutoWhiteBalance` for photographic correction. |
 
+### 0.6.4 dither renames
+
+| Removed / old | Use instead |
+|---------------|-------------|
+| `QuantizeDitherMethod` | `DitherMethod` (Processing adaptive `Quantize`) |
+| `RetroDitherMethod` | Core `OrderedDitherMethod` (Retro fixed palettes) |
+
 ### 0.6.5 filter renames
 
 | Removed / old | Use instead |
