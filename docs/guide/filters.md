@@ -38,7 +38,7 @@ Base / helper types (`*FilterBase`, `ColorMatrix`, `ConvolutionFilter`, `Resampl
 | Sharpening | `Unsharp` |
 | Smoothing | `Median`, `Kuwahara`, `SnnBlur` |
 
-Drawing via fluent API today: `DrawRectangle` / `DrawEllipse` / `DrawLine` / `DrawPolygon` / `DrawPolyline` / `FloodFill`.
+Drawing via fluent API today: `DrawRectangle` / `DrawEllipse` / `DrawLine` / `DrawPolygon` / `DrawPolyline` / `FloodFill`. Fill color alpha is composited; stroke width 1 is Xiaolin Wu AA; thicker strokes use a soft circular brush; ellipse edges are AA’d (polygon fills stay hard-edged).
 
 Full sources: [`Filters/`](https://github.com/chromafx/chromafx/tree/master/src/ChromaFx.Processing/Filters) in the library repo. Visual samples: [filter gallery](./gallery).
 
