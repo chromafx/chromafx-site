@@ -46,7 +46,7 @@ JPEG, PNG, TIFF, and WebP decode read orientation tag 274 and bake values 1–8 
 `Image.Metadata` holds optional EXIF (raw TIFF IFD) and XMP. JPEG and PNG decode populate it; encode writes it back with orientation forced to **1** (pixels stay upright). Assign `image.Metadata.Exif` / `Xmp` before save to inject.
 
 ::: tip Unreleased
-TIFF also round-trips the EXIF·XMP bag (orientation forced to **1**). WebP/AVIF/JPEG XL still do not.
+TIFF and WebP also round-trip the EXIF·XMP bag (orientation forced to **1**). AVIF/JPEG XL still do not.
 :::
 
 ## WebP, AVIF, and JPEG XL
