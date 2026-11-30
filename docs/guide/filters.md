@@ -34,7 +34,7 @@ Base / helper types (`*FilterBase`, `ColorMatrix`, `ConvolutionFilter`, `Resampl
 | Overlays | `Blend` (+ `BlendMode`), `Glow`, `Vignette` |
 | Pipelines | `GaussianBlur`, `CannyEdgeDetection`, `EdgeDetect`, `BumpMap`, `NormalMap`, `Polaroid`, `Lomograph` |
 | Quantize | `Quantize` (+ `DitherMethod`: None / Bayer4x4 / Bayer8x8 / FloydSteinberg) |
-| Resampling | `Resize`, `ResizeCanvas`, `Crop`, `Flip`, `Rotate`, `AffineScale` (affine; prefer `Resize`), `Skew`, `Perspective`, `Translate`, `AffineTransformation` |
+| Resampling | `Resize`, `ResizeCanvas`, `Crop`, `Flip`, `Rotate`, `AffineScale` (affine; prefer `Resize`), `Skew`, `Perspective`, `Translate`, `AffineTransformation`. Kernels via `ResamplingFilter` enum (concrete kernel types are internal). |
 | Sharpening | `Unsharp` |
 | Smoothing | `Median`, `Kuwahara`, `SnnBlur` |
 

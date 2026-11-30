@@ -20,7 +20,7 @@ ChromaFx removed several Structure.Sketching-era APIs. Prefer `Mutate` / `Clone`
 | `FilterList.Filters[…]` | `ResamplingKernels.Create(…)` |
 | `ChromaFx.Core.ExtensionMethods.Extensions` | `ChromaFx.Core.FloatExtensions` |
 | `ChromaFx.Core.Colors.ColorSpaces.*` | `ChromaFx.Core.Colors.*` |
-| Public format types as the only API | Prefer `ImageFormats` / typed encoders (`BmpFormat` etc. remain public for advanced use) |
+| Public format types as the only API | Prefer `ImageFormats` / typed encoders (built-in `*Format` types are internal) |
 | `Temperature` | `KelvinTint` (same Helland math; illuminant tint, not white balance). Pair with `Tint` for green↔magenta. Use `WhiteBalance` / `AutoWhiteBalance` for photographic correction. |
 
 ### PixelArt helpers (Unreleased)
@@ -40,6 +40,9 @@ ChromaFx removed several Structure.Sketching-era APIs. Prefer `Mutate` / `Clone`
 | `IImageProcessingContext.Greyscale()` | `Grayscale()` (`Greyscale()` remains an extension alias) |
 | `DecodeLimits.Ensure*` (public) | **internal** — codecs/hosts via first-party friends; apps use `Push` / `Load(..., limits)` |
 | `ChromaFx.Processing.Numerics.Random` | **internal** — use `System.Random` in your own code |
+| Built-in `BmpFormat` / `PngFormat` / … / `FormatBase` / Native `WebPFormat`… | Prefer `ImageFormats` + typed `*Encoder`s / `IImageFormat` plugins |
+| `BellFilter`… / `IResamplingFilter` / `ResamplingKernels` / `Weights` | `ResamplingFilter` enum on `Resize` / `AffineScale` (and fluent `Resize`) |
+| `OctreeNode` (+ `Octree.Root` / `ReducibleNodes` / `TrackPrevious`) | **internal** — keep using public `Octree` (`AddColor` / `Palettize` / …) |
 
 ### 0.6.4 dither renames
 
