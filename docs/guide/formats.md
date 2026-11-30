@@ -75,7 +75,7 @@ Implement `IImageFormat` / `IAnimationFormat` and give it an `ImageFormatKey`. `
 
 ## Animation
 
-`Animation` supports per-frame delays (`GetFrameDelay` / `SetFrameDelay` / `FrameDelays`). `SetAllFrameDelays` / `Delay` set every frame. Delays are GIF centiseconds on the public API.
+`Animation` delays are **GIF centiseconds** (1 cs = 10 ms): `GetFrameDelayCs` / `SetFrameDelayCs` / `FrameDelaysCs` / `DelayCs` / `SetAllFrameDelaysCs`. `GetFrameDelay` / `SetFrameDelay` use `TimeSpan` (via `DelayCsToTimeSpan` / `TimeSpanToDelayCs`).
 
 `RepeatCount`: `0` = loop forever, `1` = play once, `N` = play N times. GIF encode writes a NETSCAPE 2.0 block when not `1`.
 

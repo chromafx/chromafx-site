@@ -6,9 +6,9 @@ Most filters implement `IFilter` (`ChromaFx.Processing.Filters`) and run through
 
 On `IImageProcessingContext`:
 
-`Apply`, `Resize`, `Rotate`, `Crop`, `Flip`, `Invert`, `Brightness`, `Contrast`, `Gamma`, `Greyscale`, `GaussianBlur`, `Sharpen`, `Threshold`, `DrawRectangle`, `DrawEllipse`
+`Apply`, `Resize`, `Rotate`, `Crop`, `Flip`, `Invert`, `Brightness`, `Contrast`, `Gamma`, `Grayscale`, `GaussianBlur`, `Sharpen`, `Threshold`, `DrawRectangle`, `DrawEllipse`
 
-Extensions: `Grayscale`, `BoxBlur`, `Saturation`, `Hue`, `Dilate`, `Erode`, `MorphOpen`, `MorphClose`, `Noise`, `FilmGrain`, `Pixellate`, `Sepia`, `Emboss`, `SobelEmboss`, `StretchContrast`, `Equalize`, `AdaptiveEqualize`, `Logarithm`, `Levels`, `Curves`, `Alpha`, `KelvinTint`, `Tint`, `WhiteBalance`, `AutoWhiteBalance`, `Kodachrome`, `Polaroid`, `Lomograph`, `Median`, `Kuwahara`, `SnnBlur`, `Unsharp`, `Posterize`, `Solarize`, `Jitter`, `Glow`, `Vignette`, `Blend` (optional `BlendMode`), `AdaptiveThreshold`, `Canny`, `EdgeDetect`, `Duotone`, `Colorize`, `MotionBlur`, `ShadowsHighlights`, `OilPaint`, `Quantize`, `DrawLine`, `Skew`, `Perspective`, `Translate`, `ResizeCanvas`
+Extensions: `Greyscale` (alias of `Grayscale`), `BoxBlur`, `Saturation`, `Hue`, `Dilate`, `Erode`, `MorphOpen`, `MorphClose`, `Noise`, `FilmGrain`, `Pixellate`, `Sepia`, `Emboss`, `SobelEmboss`, `StretchContrast`, `Equalize`, `AdaptiveEqualize`, `Logarithm`, `Levels`, `Curves`, `Alpha`, `KelvinTint`, `Tint`, `WhiteBalance`, `AutoWhiteBalance`, `Kodachrome`, `Polaroid`, `Lomograph`, `Median`, `Kuwahara`, `SnnBlur`, `Unsharp`, `Posterize`, `Solarize`, `Jitter`, `Glow`, `Vignette`, `Blend` (optional `BlendMode`), `AdaptiveThreshold`, `Canny`, `EdgeDetect`, `Duotone`, `Colorize`, `MotionBlur`, `ShadowsHighlights`, `OilPaint`, `Quantize`, `DrawLine`, `Skew`, `Perspective`, `Translate`, `ResizeCanvas`
 
 ```csharp
 image.Mutate(ctx => ctx
@@ -34,7 +34,7 @@ Base / helper types (`*FilterBase`, `ColorMatrix`, `ConvolutionFilter`, `Resampl
 | Overlays | `Blend` (+ `BlendMode`), `Glow`, `Vignette` |
 | Pipelines | `GaussianBlur`, `CannyEdgeDetection`, `EdgeDetect`, `BumpMap`, `NormalMap`, `Polaroid`, `Lomograph` |
 | Quantize | `Quantize` (+ `DitherMethod`: None / Bayer4x4 / Bayer8x8 / FloydSteinberg) |
-| Resampling | `Resize`, `ResizeCanvas`, `Crop`, `Flip`, `Rotate`, `Scale`, `Skew`, `Perspective`, `Translate`, `AffineTransformation` |
+| Resampling | `Resize`, `ResizeCanvas`, `Crop`, `Flip`, `Rotate`, `AffineScale` (affine; prefer `Resize`), `Skew`, `Perspective`, `Translate`, `AffineTransformation` |
 | Sharpening | `Unsharp` |
 | Smoothing | `Median`, `Kuwahara`, `SnnBlur` |
 

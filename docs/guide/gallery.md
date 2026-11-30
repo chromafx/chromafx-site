@@ -366,7 +366,7 @@ See the [filters catalog](./filters) for APIs.
 
 <figure><img src="/gallery/filters/Rotate-45.png" alt="Rotate-45" loading="lazy" /><figcaption><code>Rotate-45</code></figcaption></figure>
 
-<figure><img src="/gallery/filters/Scale.png" alt="Scale" loading="lazy" /><figcaption><code>Scale</code></figcaption></figure>
+<figure><img src="/gallery/filters/Scale.png" alt="AffineScale" loading="lazy" /><figcaption><code>AffineScale</code> (gallery asset still named Scale)</figcaption></figure>
 
 <figure><img src="/gallery/filters/Skew-45-80.png" alt="Skew-45-80" loading="lazy" /><figcaption><code>Skew-45-80</code></figcaption></figure>
 

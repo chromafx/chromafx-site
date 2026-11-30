@@ -29,6 +29,18 @@ ChromaFx removed several Structure.Sketching-era APIs. Prefer `Mutate` / `Clone`
 |---------------|-------------|
 | `Scale2xHelpers.ApplyPasses(image, passCount)` | `PixelArt2xHelpers.ApplyPasses(image, PixelArt2xAlgorithm.Scale2x, passCount)` |
 
+### Soft-freeze API batch (Unreleased)
+
+| Removed / old | Use instead |
+|---------------|-------------|
+| `Animation.Delay` / `FrameDelays` | `DelayCs` / `FrameDelaysCs` (GIF centiseconds; 1 = 10 ms) |
+| `GetFrameDelay(int)` → `short` | `GetFrameDelayCs(int)` or `GetFrameDelay(int)` → `TimeSpan` |
+| `SetFrameDelay(int, short)` / `SetAllFrameDelays(short)` | `SetFrameDelayCs` / `SetAllFrameDelaysCs`; `SetFrameDelay(int, TimeSpan)` |
+| `Scale` (affine resampling filter) | `AffineScale` (or fluent `Resize` for general sizing) |
+| `IImageProcessingContext.Greyscale()` | `Grayscale()` (`Greyscale()` remains an extension alias) |
+| `DecodeLimits.Ensure*` (public) | **internal** — codecs/hosts via first-party friends; apps use `Push` / `Load(..., limits)` |
+| `ChromaFx.Processing.Numerics.Random` | **internal** — use `System.Random` in your own code |
+
 ### 0.6.4 dither renames
 
 | Removed / old | Use instead |
