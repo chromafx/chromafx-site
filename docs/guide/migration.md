@@ -42,7 +42,22 @@ ChromaFx removed several Structure.Sketching-era APIs. Prefer `Mutate` / `Clone`
 | `ChromaFx.Processing.Numerics.Random` | **internal** — use `System.Random` in your own code |
 | Built-in `BmpFormat` / `PngFormat` / … / `FormatBase` / Native `WebPFormat`… | Prefer `ImageFormats` + typed `*Encoder`s / `IImageFormat` plugins |
 | `BellFilter`… / `IResamplingFilter` / `ResamplingKernels` / `Weights` | `ResamplingFilter` enum on `Resize` / `AffineScale` (and fluent `Resize`) |
-| `OctreeNode` (+ `Octree.Root` / `ReducibleNodes` / `TrackPrevious`) | **internal** — keep using public `Octree` (`AddColor` / `Palettize` / …) |
+| `OctreeNode` (+ `Octree.Root` / `ReducibleNodes` / `TrackPrevious`) | **internal** (first soft-freeze batch) |
+| `Octree` / `OrderedDither` / `Palette` | **internal** — use fluent `Quantize` / Retro palette filters + `OrderedDitherMethod` |
+| `FloatExtensions` / `ByteExtensions` | **internal** |
+| `Color.Red`/`Green`/`Blue`/`Alpha` channels | `R` / `G` / `B` / `A` |
+| `Color.IntData` | `Packed` |
+| `Color.RedColor` / `GreenColor` / `BlueColor` | `Color.Red` / `Green` / `Blue` |
+| `Color.Grey*` named colors | `Gray*` (US spelling) |
+| Mutable `Color.Add`/`Subtract`/`Multiply`/… | Operators (`+`, `-`, `*`, …) returning new values |
+| `implicit Color(string)` / `implicit byte[]` | `new Color("#…")`; no byte[] conversion |
+| `Image.Buffer` / public `PixelBuffer` | `GetRowSpan` / `PixelSpan` / `Fill(Color)`; `ReCreate` **internal** |
+| `Greyscale709` / `Greyscale601` | `Grayscale709` / `Grayscale601` |
+| `Pixellate` | `Pixelate` |
+| `Matrix5X5` | `Matrix5x5` |
+| `ResizeOptions` | `ResizeAnchor` |
+| `Filters.Drawing.Rectangle` | `DrawRectangle` |
+| `TerminalCellMetrics` parse/test hooks | **internal** (`ResetCache`, `SetCachedCharacterAspect`, `TryParse*`) |
 
 ### 0.6.4 dither renames
 

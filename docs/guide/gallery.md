@@ -36,9 +36,9 @@ See the [filters catalog](./filters) for APIs.
 
 <figure><img src="/gallery/filters/GreenChannel.png" alt="GreenChannel" loading="lazy" /><figcaption><code>GreenChannel</code></figcaption></figure>
 
-<figure><img src="/gallery/filters/Greyscale601.png" alt="Greyscale601" loading="lazy" /><figcaption><code>Greyscale601</code></figcaption></figure>
+<figure><img src="/gallery/filters/Greyscale601.png" alt="Grayscale601" loading="lazy" /><figcaption><code>Grayscale601</code></figcaption></figure>
 
-<figure><img src="/gallery/filters/Greyscale709.png" alt="Greyscale709" loading="lazy" /><figcaption><code>Greyscale709</code></figcaption></figure>
+<figure><img src="/gallery/filters/Greyscale709.png" alt="Grayscale709" loading="lazy" /><figcaption><code>Grayscale709</code></figcaption></figure>
 
 <figure><img src="/gallery/filters/Hue-180.png" alt="Hue-180" loading="lazy" /><figcaption><code>Hue-180</code></figcaption></figure>
 
@@ -138,7 +138,7 @@ See the [filters catalog](./filters) for APIs.
 
 <figure><img src="/gallery/filters/Invert.png" alt="Invert" loading="lazy" /><figcaption><code>Invert</code></figcaption></figure>
 
-<figure><img src="/gallery/filters/Pixellate-10.png" alt="Pixellate-10" loading="lazy" /><figcaption><code>Pixellate-10</code></figcaption></figure>
+<figure><img src="/gallery/filters/Pixellate-10.png" alt="Pixelate-10" loading="lazy" /><figcaption><code>Pixelate-10</code></figcaption></figure>
 
 <figure><img src="/gallery/filters/Pointillism.png" alt="Pointillism" loading="lazy" /><figcaption><code>Pointillism</code></figcaption></figure>
 

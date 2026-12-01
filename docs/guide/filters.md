@@ -8,7 +8,7 @@ On `IImageProcessingContext`:
 
 `Apply`, `Resize`, `Rotate`, `Crop`, `Flip`, `Invert`, `Brightness`, `Contrast`, `Gamma`, `Grayscale`, `GaussianBlur`, `Sharpen`, `Threshold`, `DrawRectangle`, `DrawEllipse`
 
-Extensions: `Greyscale` (alias of `Grayscale`), `BoxBlur`, `Saturation`, `Hue`, `Dilate`, `Erode`, `MorphOpen`, `MorphClose`, `Noise`, `FilmGrain`, `Pixellate`, `Sepia`, `Emboss`, `SobelEmboss`, `StretchContrast`, `Equalize`, `AdaptiveEqualize`, `Logarithm`, `Levels`, `Curves`, `Alpha`, `KelvinTint`, `Tint`, `WhiteBalance`, `AutoWhiteBalance`, `Kodachrome`, `Polaroid`, `Lomograph`, `Median`, `Kuwahara`, `SnnBlur`, `Unsharp`, `Posterize`, `Solarize`, `Jitter`, `Glow`, `Vignette`, `Blend` (optional `BlendMode`), `AdaptiveThreshold`, `Canny`, `EdgeDetect`, `Duotone`, `Colorize`, `MotionBlur`, `ShadowsHighlights`, `OilPaint`, `Quantize`, `DrawLine`, `Skew`, `Perspective`, `Translate`, `ResizeCanvas`
+Extensions: `Greyscale` (alias of `Grayscale`), `BoxBlur`, `Saturation`, `Hue`, `Dilate`, `Erode`, `MorphOpen`, `MorphClose`, `Noise`, `FilmGrain`, `Pixelate`, `Sepia`, `Emboss`, `SobelEmboss`, `StretchContrast`, `Equalize`, `AdaptiveEqualize`, `Logarithm`, `Levels`, `Curves`, `Alpha`, `KelvinTint`, `Tint`, `WhiteBalance`, `AutoWhiteBalance`, `Kodachrome`, `Polaroid`, `Lomograph`, `Median`, `Kuwahara`, `SnnBlur`, `Unsharp`, `Posterize`, `Solarize`, `Jitter`, `Glow`, `Vignette`, `Blend` (optional `BlendMode`), `AdaptiveThreshold`, `Canny`, `EdgeDetect`, `Duotone`, `Colorize`, `MotionBlur`, `ShadowsHighlights`, `OilPaint`, `Quantize`, `DrawLine`, `Skew`, `Perspective`, `Translate`, `ResizeCanvas`
 
 ```csharp
 image.Mutate(ctx => ctx
@@ -25,10 +25,10 @@ Base / helper types (`*FilterBase`, `ColorMatrix`, `ConvolutionFilter`, `Resampl
 |----------|---------|
 | Arithmetic | `Add`, `Subtract`, `Multiplication`, `Division`, `Modulo`, `And`, `Or`, `Xor` |
 | Binary | `Threshold`, `AdaptiveThreshold`, `NonMaximalSuppression` |
-| Color | `Brightness`, `Contrast`, `Gamma`, `Hue`, `Saturation`, `KelvinTint` (Helland illuminant tint; not WB), `Tint` (green↔magenta), `WhiteBalance`, `AutoWhiteBalance` (GrayWorld / WhitePatch), `Alpha`, `BlackWhite`, `Greyscale601`, `Greyscale709`, channel filters (`RedChannel` / `GreenChannel` / `BlueChannel`), `Sepia`, `Kodachrome`, `Lomograph` / `LomographMatrix`, `Polaroid` / `PolaroidMatrix`, color-blindness sims (`Achromatomaly` / `Achromatopsia`, `Deuteranomaly` / `Deuteranopia`, `Protanomaly` / `Protanopia`, `Tritanomaly` / `Tritanopia`) |
+| Color | `Brightness`, `Contrast`, `Gamma`, `Hue`, `Saturation`, `KelvinTint` (Helland illuminant tint; not WB), `Tint` (green↔magenta), `WhiteBalance`, `AutoWhiteBalance` (GrayWorld / WhitePatch), `Alpha`, `BlackWhite`, `Grayscale601`, `Grayscale709`, channel filters (`RedChannel` / `GreenChannel` / `BlueChannel`), `Sepia`, `Kodachrome`, `Lomograph` / `LomographMatrix`, `Polaroid` / `PolaroidMatrix`, color-blindness sims (`Achromatomaly` / `Achromatopsia`, `Deuteranomaly` / `Deuteranopia`, `Protanomaly` / `Protanopia`, `Tritanomaly` / `Tritanopia`) |
 | Convolution | `BoxBlur`, `Sharpen`, `SharpenLess`, `Emboss`, `SobelEmboss`, `Prewitt`, `Scharr`, `Kirsch`, `Kayyali`, `Robinson`, `RobertsCross`, `LaplaceEdgeDetection`, `LaplacianOfGaussianEdgeDetector` |
 | Drawing | `Line`, `Rectangle`, `Ellipse` |
-| Effects | `Invert`, `Posterize`, `Solarize`, `Pixellate`, `Noise`, `FilmGrain`, `Jitter`, `Replace`, `SinWave`, `Pointillism`, `Turbulence`, `Duotone`, `Colorize`, `MotionBlur`, `ShadowsHighlights`, `OilPaint` |
+| Effects | `Invert`, `Posterize`, `Solarize`, `Pixelate`, `Noise`, `FilmGrain`, `Jitter`, `Replace`, `SinWave`, `Pointillism`, `Turbulence`, `Duotone`, `Colorize`, `MotionBlur`, `ShadowsHighlights`, `OilPaint` |
 | Morphology | `Dilate`, `Erode`, `MorphOpen`, `MorphClose` |
 | Normalization | `Equalize`, `AdaptiveEqualize`, `StretchContrast`, `Logarithm`, `Gamma`, `Levels`, `Curves` |
 | Overlays | `Blend` (+ `BlendMode`), `Glow`, `Vignette` |
