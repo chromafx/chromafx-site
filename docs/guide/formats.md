@@ -1,6 +1,6 @@
 # Formats & encoders
 
-Current NuGet line is **0.6.7** (published from version tags only). SemVer 0.x may still change before 1.0.
+Current NuGet line is **0.7.0** (published from version tags only). SemVer 0.x may still change before 1.0.
 
 Built-in managed codecs: **BMP**, **PNG**, **JPEG**, **GIF** (including animation), **TGA**, **TIFF** (first page), and **ICO**.
 
@@ -45,9 +45,7 @@ JPEG and PNG decode read orientation tag 274 and bake values 1–8 into the pixe
 
 `Image.Metadata` holds optional EXIF (raw TIFF IFD) and XMP. On NuGet, JPEG and PNG decode populate it; encode writes it back with orientation forced to **1** (pixels stay upright). Assign `image.Metadata.Exif` / `Xmp` before save to inject.
 
-::: tip Unreleased
 Still TIFF, WebP, AVIF, and JPEG XL also round-trip the EXIF·XMP bag (orientation forced to **1**). TIFF/WebP/AVIF bake orientation on decode (AVIF also maps lone `irot`/`imir`; JPEG XL uses libjxl’s reorientation). Animated Native encodes stay pixels-only.
-:::
 
 ## WebP, AVIF, and JPEG XL
 

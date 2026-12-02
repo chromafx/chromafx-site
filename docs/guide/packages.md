@@ -1,6 +1,6 @@
 # Packages
 
-Current NuGet line is **0.6.7** (published from version tags only). SemVer 0.x may still change before 1.0.
+Current NuGet line is **0.7.0** (published from version tags only). SemVer 0.x may still change before 1.0.
 
 ### API stability (0.x)
 

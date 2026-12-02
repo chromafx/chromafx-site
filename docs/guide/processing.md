@@ -48,11 +48,7 @@ Adaptive palette: `Quantize(maxColors, dither?)` (shared Core octree; `DitherMet
 
 ## Terminal art
 
-::: tip Unreleased
-Sixel (`SixelGraphics.FromImage`) and live cell-aspect probing (`TerminalCellMetrics` → auto `CharacterAspect`) are on master only until the next NuGet cut. Preferred ladder: Kitty → iTerm2 → Sixel → ANSI → ASCII.
-:::
-
-`ChromaFx.Processing.Terminal` renders images for TUIs (album-art panels, previews). The meta-package injects this namespace automatically.
+`ChromaFx.Processing.Terminal` renders images for TUIs (album-art panels, previews), including Sixel (`SixelGraphics.FromImage`) and live cell-aspect probing (`TerminalCellMetrics` → auto `CharacterAspect`). Preferred ladder: Kitty → iTerm2 → Sixel → ANSI → ASCII. The meta-package injects this namespace automatically.
 
 ```csharp
 // Grayscale ramp (dark terminal)
