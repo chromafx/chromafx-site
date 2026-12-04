@@ -1,6 +1,6 @@
 # Packages
 
-Current NuGet line is **0.7.0** (published from version tags only). SemVer 0.x may still change before 1.0.
+Current NuGet line is **0.7.1** (published from version tags only). SemVer 0.x may still change before 1.0.
 
 ### API stability (0.x)
 
@@ -8,7 +8,7 @@ Soft freeze — not a 1.0 promise. Bugfixes, security, and bit-compatible perf a
 
 **Intended-stable:** Mutate/Clone, `Image`/`Animation` Load·Save, `DecodeLimits`, `ImageFormats` + typed encoders, `ManagedFormats` / `NativeFormats`, `Color` (`R`/`G`/`B`/`A`/`Packed`), fluent filters, `ImageSimilarity` / `ColorDifference`, `OrderedDitherMethod`, opt-in pack fluents.
 
-**Provisional** (expected to evolve before 1.0): `Image.Metadata` (opaque EXIF·XMP bag; use `SetMetadata` / `ClearMetadata`), Terminal/HtmlArt, public filter `*Base` classes, Processing `Numerics` (`Rectangle` uses `MinY`/`MaxY`; `Matrix5x5` / histograms stay public).
+**Provisional** (expected to evolve before 1.0): `Image.Metadata` (opaque EXIF·XMP bag; use `SetMetadata` / `ClearMetadata`), Terminal/HtmlArt (`BlockArtOptions` shared by ANSI/HTML; `TerminalCellMetrics` resolve/query), public filter `*Base` classes, Processing `Numerics` (`Rectangle` uses `MinY`/`MaxY`; `Matrix5x5` / histograms stay public).
 
 Built-in `FormatBase` / `*Format`, Core `Octree` / `OrderedDither` / `Palette`, `Numerics.Distance`, and resampling kernel types are **internal** — use the registry, fluent `Quantize` / Retro palettes, and `ResamplingFilter` on `Resize` / `AffineScale`.
 

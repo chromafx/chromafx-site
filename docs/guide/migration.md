@@ -29,13 +29,14 @@ ChromaFx removed several Structure.Sketching-era APIs. Prefer `Mutate` / `Clone`
 |---------------|-------------|
 | `Scale2xHelpers.ApplyPasses(image, passCount)` | `PixelArt2xHelpers.ApplyPasses(image, PixelArt2xAlgorithm.Scale2x, passCount)` |
 
-### Soft-freeze follow-up (Unreleased / 0.7.1-local)
+### Soft-freeze follow-up (0.7.1)
 
 | Removed / old | Use instead |
 |---------------|-------------|
 | `Rectangle.Top` / `Rectangle.Bottom` | `MaxY` / `MinY` (y increases downward; `MinY` is the smaller edge) |
 | `Image.Metadata = …` | `image.SetMetadata(…)` / `ClearMetadata()` |
 | `ChromaFx.Processing.Numerics.Distance` | **internal** — use `ColorDifference` / your own metric |
+| `AnsiArtOptions` / `HtmlArtOptions` : `TerminalArtOptions` | Inherit `BlockArtOptions` (`UseHalfBlocks` / `BackgroundColor` on the base; `ColorMode` / `WrapInPre` stay on the leaves) |
 
 ### Soft-freeze API batch (0.7.0)
 
