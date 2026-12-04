@@ -21,7 +21,7 @@ var buffered = Image.Load(network);                   // sync Load buffers if !C
 
 ## DecodeLimits
 
-Untrusted input uses process-wide `DecodeLimits.Default` (initially `SafeDefault`: 32M pixels per frame, 128M total animation pixels, 256 MiB input, 16 MiB chunks, 10k frames, 256 JPEG scans). Override per call or with an ambient scope; violations throw `ImageException`.
+Untrusted input uses process-wide `DecodeLimits.Default` (initially `SafeDefault`: 32M pixels per frame, 128M total animation pixels, 256 MiB input, 16 MiB chunks, 10k frames, 256 JPEG scans). Override per call or with an ambient scope; violations throw `ImageException`. Managed codecs and Native WebP/AVIF/JXL decode·encode honor ambient `MaxPixels` / `MaxTotalPixels` / `MaxFrames` (Native C entrypoints take the same caps).
 
 ```csharp
 var tight = new DecodeLimits { MaxPixels = 4_000_000, MaxInputBytes = 8 * 1024 * 1024 };
