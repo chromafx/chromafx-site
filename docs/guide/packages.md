@@ -8,9 +8,9 @@ Soft freeze — not a 1.0 promise. Bugfixes, security, and bit-compatible perf a
 
 **Intended-stable:** Mutate/Clone, `Image`/`Animation` Load·Save, `DecodeLimits`, `ImageFormats` + typed encoders, `ManagedFormats` / `NativeFormats`, `Color` (`R`/`G`/`B`/`A`/`Packed`), fluent filters, `ImageSimilarity` / `ColorDifference`, `OrderedDitherMethod`, opt-in pack fluents.
 
-**Provisional** (expected to evolve before 1.0): `Image.Metadata`, Terminal/HtmlArt, public filter `*Base` classes, Processing `Numerics`.
+**Provisional** (expected to evolve before 1.0): `Image.Metadata` (opaque EXIF·XMP bag; use `SetMetadata` / `ClearMetadata`), Terminal/HtmlArt, public filter `*Base` classes, Processing `Numerics` (`Rectangle` uses `MinY`/`MaxY`; `Matrix5x5` / histograms stay public).
 
-Built-in `FormatBase` / `*Format`, Core `Octree` / `OrderedDither` / `Palette`, and resampling kernel types are **internal** — use the registry, fluent `Quantize` / Retro palettes, and `ResamplingFilter` on `Resize` / `AffineScale`.
+Built-in `FormatBase` / `*Format`, Core `Octree` / `OrderedDither` / `Palette`, `Numerics.Distance`, and resampling kernel types are **internal** — use the registry, fluent `Quantize` / Retro palettes, and `ResamplingFilter` on `Resize` / `AffineScale`.
 
 | Package | Role | NuGet |
 |---------|------|-------|

@@ -61,8 +61,8 @@ GIF still/animation encode builds its palette with the shared Core octree quanti
 
 JPEG and PNG decode read orientation tag 274 and bake values 1–8 into the pixels, so a phone photo loads upright.
 
-`Image.Metadata` holds optional EXIF (raw TIFF IFD) and XMP (**provisional** before 1.0). Still JPEG/PNG/TIFF and Native still WebP/AVIF/JPEG XL populate the bag on decode and write it back with orientation forced to **1** (pixels stay upright). Assign `image.Metadata.Exif` / `Xmp` before save to inject. TIFF/WebP/AVIF bake orientation on decode (AVIF also maps lone `irot`/`imir`; JPEG XL uses libjxl’s reorientation). Animated Native encodes stay pixels-only.
-
+`Image.Metadata` holds optional EXIF (raw TIFF IFD) and XMP (**provisional** before 1.0; bag is never null — use `SetMetadata` / `ClearMetadata` to replace). Still JPEG/PNG/TIFF and Native still WebP/AVIF/JPEG XL populate the bag on decode and write it back with orientation forced to **1** (pixels stay upright). Assign `image.Metadata.Exif` / `Xmp` before save to inject (`Exif` clones on get/set). TIFF/WebP/AVIF bake orientation on decode (AVIF also maps lone `irot`/`imir`; JPEG XL uses libjxl’s reorientation). Animated Native encodes stay pixels-only.
+¬
 ## WebP, AVIF, and JPEG XL
 
 Opt-in [`ChromaFx.Native`](./packages) registers WebP, AVIF, and JPEG XL when the package is referenced. Their ids are `NativeFormats.WebP`, `Avif`, and `JpegXl` (`webp`, `avif`, `jxl`), not members of `ManagedFormats`. Still and animated IO are on NuGet **0.6.7+** (`Animation.Load` / `Save`; `Image.Load` → frame 0; typed `IAnimationEncoder` on the Native encoders).
