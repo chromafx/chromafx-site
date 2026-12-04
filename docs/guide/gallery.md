@@ -262,7 +262,7 @@ See the [filters catalog](./filters) for APIs.
 
 <figure><img src="/gallery/filters/Pipeline-Polaroid-Brightness.png" alt="Pipeline-Polaroid-Brightness" loading="lazy" /><figcaption><code>Pipeline-Polaroid-Brightness</code></figcaption></figure>
 
-<figure><img src="/gallery/filters/Pipeline-RC-Greyscale.png" alt="Pipeline-RC-Greyscale" loading="lazy" /><figcaption><code>Pipeline-RC-Greyscale</code></figcaption></figure>
+<figure><img src="/gallery/filters/Pipeline-RC-Greyscale.png" alt="Pipeline-RC-Greyscale" loading="lazy" /><figcaption><code>Grayscale</code> (asset <code>Pipeline-RC-Greyscale</code>)</figcaption></figure>
 
 <figure><img src="/gallery/filters/Poloroid.png" alt="Poloroid" loading="lazy" /><figcaption><code>Poloroid</code></figcaption></figure>
 
@@ -384,7 +384,7 @@ See the [filters catalog](./filters) for APIs.
 
 <figure><img src="/gallery/filters/DrawingLine.png" alt="DrawingLine" loading="lazy" /><figcaption><code>DrawingLine</code></figcaption></figure>
 
-<figure><img src="/gallery/filters/DrawingRectangle.png" alt="DrawingRectangle" loading="lazy" /><figcaption><code>DrawingRectangle</code></figcaption></figure>
+<figure><img src="/gallery/filters/DrawingRectangle.png" alt="DrawRectangle" loading="lazy" /><figcaption><code>DrawRectangle</code> (asset <code>DrawingRectangle</code>)</figcaption></figure>
 
 <figure><img src="/gallery/filters/Fill-Purple.png" alt="Fill-Purple" loading="lazy" /><figcaption><code>Fill-Purple</code></figcaption></figure>
 

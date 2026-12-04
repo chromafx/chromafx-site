@@ -17,8 +17,8 @@ ChromaFx removed several Structure.Sketching-era APIs. Prefer `Mutate` / `Clone`
 | `FileFormats` (format id holder) | `ManagedFormats` (same members; registry remains `ImageFormats`) |
 | `ChromaFx.Processing.Filters.Interfaces.IFilter` | `ChromaFx.Processing.Filters.IFilter` |
 | `ResamplingFiltersAvailable` | `ResamplingFilter` in `ChromaFx.Processing.Filters.Resampling` |
-| `FilterList.Filters[…]` | `ResamplingKernels.Create(…)` |
-| `ChromaFx.Core.ExtensionMethods.Extensions` | `ChromaFx.Core.FloatExtensions` |
+| `FilterList.Filters[…]` | `ResamplingFilter` enum on `Resize` / `AffineScale` (fluent `Resize`) |
+| `ChromaFx.Core.ExtensionMethods.Extensions` | **internal** helpers — do not depend on them (`FloatExtensions` / `ByteExtensions` are internal) |
 | `ChromaFx.Core.Colors.ColorSpaces.*` | `ChromaFx.Core.Colors.*` |
 | Public format types as the only API | Prefer `ImageFormats` / typed encoders (built-in `*Format` types are internal) |
 | `Temperature` | `KelvinTint` (same Helland math; illuminant tint, not white balance). Pair with `Tint` for green↔magenta. Use `WhiteBalance` / `AutoWhiteBalance` for photographic correction. |

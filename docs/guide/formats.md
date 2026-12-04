@@ -19,6 +19,20 @@ var buffered = Image.Load(network);                   // sync Load buffers if !C
 
 `Animation.Load` / `LoadAsync` mirror the same shapes (path, stream, memory, span, byte[]).
 
+## DecodeLimits
+
+Untrusted input uses process-wide `DecodeLimits.Default` (initially `SafeDefault`: 32M pixels per frame, 128M total animation pixels, 256 MiB input, 16 MiB chunks, 10k frames, 256 JPEG scans). Override per call or with an ambient scope; violations throw `ImageException`.
+
+```csharp
+var tight = new DecodeLimits { MaxPixels = 4_000_000, MaxInputBytes = 8 * 1024 * 1024 };
+var image = Image.Load(untrustedStream, tight);
+
+using (DecodeLimits.Push(tight))
+{
+    var batch = Image.Load("batch.png");
+}
+```
+
 ## Saving
 
 ```csharp
@@ -26,26 +40,28 @@ image.Save("out.jpg", new JpegEncoder { Quality = 85 });
 image.Save("out.png"); // extension → registered format
 await image.SaveAsync("out.png"); // sync encode, async write
 
+// Path and stream Save accept ImageFormatKey (encode then write; path replaces atomically).
+image.Save("out.bin", ManagedFormats.Png);
+image.Save(stream, ManagedFormats.Png);
+
 // ManagedFormats holds ImageFormatKey ids (bmp/png/jpeg/gif/tga/tiff/ico); registry is ImageFormats.
 var bytes = image.ToByteArray(ManagedFormats.Png);
 var b64 = image.ToBase64String(ManagedFormats.Png);
 ```
 
-Path `Save` / `SaveAsync` pick the **last** registered format that accepts the extension (plugins can override built-ins). `Save(stream, ManagedFormats.Png)` does the same by id: the last registration whose `ImageFormatKey` matches (ordinal-ignore-case) supplies `CreateEncoder`. `ImageFormats.TryGetFormat` still returns the **first** match.
+Path `Save` / `SaveAsync` without a key pick the **last** registered format that accepts the extension (plugins can override built-ins). `Save(path|stream, ManagedFormats.Png)` selects by id: the last registration whose `ImageFormatKey` matches (ordinal-ignore-case) supplies `CreateEncoder`. `ImageFormats.TryGetFormat` still returns the **first** match.
 
 ## Typed encoders
 
 Encoders live under `ChromaFx.IO.Encoders` — `JpegEncoder` (`Quality`), `PngEncoder`, `BmpEncoder`, `GifEncoder` (also `IAnimationEncoder`), `TgaEncoder`, `TiffEncoder`, `IcoEncoder`.
 
-GIF still/animation encode builds its palette with the shared Core `Octree` (same algorithm as Processing `Quantize`). Transparent-index plumbing stays GIF-specific in IO.
+GIF still/animation encode builds its palette with the shared Core octree quantizer (same algorithm as Processing `Quantize`; the `Octree` type is internal). Transparent-index plumbing stays GIF-specific in IO.
 
 `TgaEncoder` writes uncompressed 32-bit top-left TGA (`.tga`, `.targa`). Decode reads raw and RLE images: 8-bit indexed or greyscale, and 15/16/24/32-bit truecolor, including a bottom-left origin. `TiffEncoder` writes little-endian 8-bit RGBA (`.tif`, `.tiff`); set `Compression` to `TiffCompression.None` (default) or `Deflate`. Decode reads the first IFD only: bilevel, greyscale, palette, or RGB, with optional alpha on greyscale and RGB, 1/4/8 bits per sample, chunky strips or tiles, uncompressed, PackBits, LZW, or Deflate (horizontal differencing on LZW and Deflate). BigTIFF, JPEG-in-TIFF, CMYK, 16-bit, float, and planar images are rejected. `IcoEncoder` writes PNG image(s), each at most 256×256 (`.ico`); use `Encode(stream, images)` for multi-size icons. Decode uses the largest directory entry: a PNG payload, or an uncompressed 1/4/8/24/32-bit BMP plus its AND mask.
 
 JPEG and PNG decode read orientation tag 274 and bake values 1–8 into the pixels, so a phone photo loads upright.
 
-`Image.Metadata` holds optional EXIF (raw TIFF IFD) and XMP. On NuGet, JPEG and PNG decode populate it; encode writes it back with orientation forced to **1** (pixels stay upright). Assign `image.Metadata.Exif` / `Xmp` before save to inject.
-
-Still TIFF, WebP, AVIF, and JPEG XL also round-trip the EXIF·XMP bag (orientation forced to **1**). TIFF/WebP/AVIF bake orientation on decode (AVIF also maps lone `irot`/`imir`; JPEG XL uses libjxl’s reorientation). Animated Native encodes stay pixels-only.
+`Image.Metadata` holds optional EXIF (raw TIFF IFD) and XMP (**provisional** before 1.0). Still JPEG/PNG/TIFF and Native still WebP/AVIF/JPEG XL populate the bag on decode and write it back with orientation forced to **1** (pixels stay upright). Assign `image.Metadata.Exif` / `Xmp` before save to inject. TIFF/WebP/AVIF bake orientation on decode (AVIF also maps lone `irot`/`imir`; JPEG XL uses libjxl’s reorientation). Animated Native encodes stay pixels-only.
 
 ## WebP, AVIF, and JPEG XL
 

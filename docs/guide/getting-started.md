@@ -35,7 +35,7 @@ Image.Load("input.png")
 
 | Concern | Package |
 |---------|---------|
-| `Image`, `Color`, `Animation` | `ChromaFx.Core` |
+| `Image`, `Color`, `Animation`, `DecodeLimits` | `ChromaFx.Core` |
 | `Load` / `Save`, encoders, `ImageFormats` | `ChromaFx.IO` |
 | `Mutate` / `Clone`, filters | `ChromaFx.Processing` |
 | Scale2x / Scale3x / Hq2x–4x / CleanEdge / Eagle / SaI / `RotateSprite` / `CleanEdgeRotate` | `ChromaFx.PixelArt` (opt-in; [details](./filters#pixelart-package)) |
@@ -50,5 +50,5 @@ Prefer `ChromaFx` for new apps. Pull Core / IO / Processing separately when you 
 - [Processing](./processing) — Mutate, Clone, Terminal / HTML art
 - [Filters](./filters) — fluent helpers and catalog
 - [Formats & encoders](./formats) — JPEG/PNG/GIF/BMP/TGA/TIFF/ICO and plugins
-- [Migration](./migration) — Structure.Sketching-era API removals
+- [Migration](./migration) — Structure.Sketching-era removals and 0.7.0 soft-freeze renames
 - [ChromaLab](https://github.com/chromafx/chromalab/releases) — desktop showcase (download zips; not a NuGet package)

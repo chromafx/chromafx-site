@@ -4,13 +4,19 @@ Current NuGet line is **0.7.0** (published from version tags only). SemVer 0.x m
 
 ### API stability (0.x)
 
-Soft freeze — not a 1.0 promise. Prefer a boring surface: Mutate/Clone, `Image`/`Animation` Load·Save, `ImageFormats` + typed encoders, and fluent filters are **intended-stable**. Still evolving: `Image.Metadata`, Terminal/HtmlArt, concrete `*Format` / filter `*Base` types, and low-level quant/numerics. Bugfixes and bit-compatible perf anytime; justified breaks before 1.0 get a [migration](./migration) note.
+Soft freeze — not a 1.0 promise. Bugfixes, security, and bit-compatible perf anytime; justified breaks before 1.0 get a [migration](./migration) note.
+
+**Intended-stable:** Mutate/Clone, `Image`/`Animation` Load·Save, `DecodeLimits`, `ImageFormats` + typed encoders, `ManagedFormats` / `NativeFormats`, `Color` (`R`/`G`/`B`/`A`/`Packed`), fluent filters, `ImageSimilarity` / `ColorDifference`, `OrderedDitherMethod`, opt-in pack fluents.
+
+**Provisional** (expected to evolve before 1.0): `Image.Metadata`, Terminal/HtmlArt, public filter `*Base` classes, Processing `Numerics`.
+
+Built-in `FormatBase` / `*Format`, Core `Octree` / `OrderedDither` / `Palette`, and resampling kernel types are **internal** — use the registry, fluent `Quantize` / Retro palettes, and `ResamplingFilter` on `Resize` / `AffineScale`.
 
 | Package | Role | NuGet |
 |---------|------|-------|
 | **ChromaFx** | Meta-package (`Core` + `IO` + `Processing`) | [ChromaFx](https://www.nuget.org/packages/ChromaFx/) |
-| **ChromaFx.Core** | Image, color, animation, exceptions; `ImageSimilarity` / `ColorDifference` / `Image.Metadata` | [ChromaFx.Core](https://www.nuget.org/packages/ChromaFx.Core/) |
-| **ChromaFx.IO** | Decode/encode, Load/Save, format registry; JPEG/PNG EXIF·XMP preserve | [ChromaFx.IO](https://www.nuget.org/packages/ChromaFx.IO/) |
+| **ChromaFx.Core** | Image, color, animation, exceptions; `DecodeLimits`; `ImageSimilarity` / `ColorDifference` / `Image.Metadata` | [ChromaFx.Core](https://www.nuget.org/packages/ChromaFx.Core/) |
+| **ChromaFx.IO** | Decode/encode, Load/Save, format registry; JPEG/PNG/TIFF EXIF·XMP preserve (Native still WebP/AVIF/JXL bags too) | [ChromaFx.IO](https://www.nuget.org/packages/ChromaFx.IO/) |
 | **ChromaFx.Processing** | Filters and Mutate/Clone (`Curves`, `Perspective`, …) | [ChromaFx.Processing](https://www.nuget.org/packages/ChromaFx.Processing/) |
 | **ChromaFx.PixelArt** | Opt-in Scale2x / Scale3x / Hq2x–4x / CleanEdge / Eagle / SaI and `RotateSprite` / `CleanEdgeRotate` (not in the meta-package) | [ChromaFx.PixelArt](https://www.nuget.org/packages/ChromaFx.PixelArt/) |
 | **ChromaFx.Retro** | Opt-in retro palettes + Millennium / classic FX / plasma / fire (not in the meta-package) | [ChromaFx.Retro](https://www.nuget.org/packages/ChromaFx.Retro/) |
