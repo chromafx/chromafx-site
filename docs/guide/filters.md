@@ -76,6 +76,8 @@ Opt-in [`ChromaFx.Retro`](./packages) is **not** in the meta-package. After `dot
 | Soft bevel (lighten/darken edges) | `Bevel(depth?, style?, expandCanvas?, strength?)` |
 | Mode resolution snap | `RetroMode(width?, height?)` (default 320×200, nearest-neighbor) |
 | Rotated circular-dot halftone | `Halftone(cellSize?, angleDegrees?, strength?)` |
+| Horizontal CRT-style scanlines | `Scanlines(strength?, spacing?)` |
+| Stylized CRT (barrel + scanlines + bloom + RGB mask + vignette) | `Crt(strength?, curvature?, mask?, scanlineStrength?, scanlineSpacing?, border?)` — OOB barrel fill defaults to opaque black; pass transparent/`Color` for clear or custom bezel |
 | Lens flare (hot spot + ghosts) | `LensFlare(centerX?, centerY?, strength?)` |
 | Liquid metal chrome | `LiquidChrome(strength?)` |
 | Plastic wrap / jelly sheen | `PlasticWrap(strength?)` |
@@ -105,6 +107,8 @@ image.Mutate(ctx => ctx.CgaQuantize());
 image.Mutate(ctx => ctx.BadWebScale(0.25f, webSafe: true));
 image.Mutate(ctx => ctx.RetroMode(320, 200).Bevel());
 image.Mutate(ctx => ctx.Halftone(6, 45f));
+image.Mutate(ctx => ctx.Scanlines());
+image.Mutate(ctx => ctx.Crt());
 image.Mutate(ctx => ctx.ChromaticAberration(3f).CcdBloom());
 image.Mutate(ctx => ctx.LensFlare().LiquidChrome(0.8f));
 image.Mutate(ctx => ctx.PlasticWrap().JpegBlocks());
