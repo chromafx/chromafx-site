@@ -8,7 +8,7 @@ On `IImageProcessingContext`:
 
 `Apply`, `Resize`, `Rotate`, `Crop`, `Flip`, `Invert`, `Brightness`, `Contrast`, `Gamma`, `Grayscale`, `GaussianBlur`, `Sharpen`, `Threshold`, `DrawRectangle`, `DrawEllipse`
 
-Extensions: `Greyscale` (alias of `Grayscale`), `Grayscale601`, `BlackWhite`, `RedChannel` / `GreenChannel` / `BlueChannel`, `ColorMatrix`, `Replace`, `Threshold(color1, color2, t)`, `BoxBlur`, `Saturation`, `Hue`, `Dilate`, `Erode`, `MorphOpen`, `MorphClose`, `Noise`, `FilmGrain`, `Pixelate`, `Sepia`, `Emboss`, `SobelEmboss`, `StretchContrast`, `Equalize`, `AdaptiveEqualize`, `Logarithm`, `Levels`, `Curves`, `Alpha`, `KelvinTint`, `Tint`, `WhiteBalance`, `AutoWhiteBalance`, `Kodachrome`, `Polaroid`, `Lomograph`, `Median`, `Kuwahara`, `SnnBlur`, `Unsharp`, `Posterize`, `Solarize`, `Jitter`, `Glow`, `Vignette`, `Blend` (optional `BlendMode`), `AdaptiveThreshold`, `Canny`, `EdgeDetect`, `Duotone`, `Colorize`, `MotionBlur`, `ShadowsHighlights`, `OilPaint`, `Quantize`, `DrawLine`, `DrawPolygon`, `DrawPolyline`, `FloodFill`, `Skew`, `Perspective`, `Translate`, `ResizeCanvas`
+Extensions: `Grayscale601`, `BlackWhite`, `RedChannel` / `GreenChannel` / `BlueChannel`, `ColorMatrix`, `Replace`, `Threshold(color1, color2, t)`, `BoxBlur`, `Saturation`, `Hue`, `Dilate`, `Erode`, `MorphOpen`, `MorphClose`, `Noise`, `FilmGrain`, `Pixelate`, `Sepia`, `Emboss`, `SobelEmboss`, `StretchContrast`, `Equalize`, `AdaptiveEqualize`, `Logarithm`, `Levels`, `Curves`, `Alpha`, `KelvinTint`, `Tint`, `WhiteBalance`, `AutoWhiteBalance`, `Kodachrome`, `Polaroid`, `Lomograph`, `Median`, `Kuwahara`, `SnnBlur`, `Unsharp`, `Posterize`, `Solarize`, `Jitter`, `Glow`, `Vignette`, `Blend` (optional `BlendMode`), `AdaptiveThreshold`, `Canny`, `EdgeDetect`, `Duotone`, `Colorize`, `MotionBlur`, `ShadowsHighlights`, `OilPaint`, `Quantize`, `DrawLine`, `DrawPolygon`, `DrawPolyline`, `FloodFill`, `Skew`, `Perspective`, `Translate`, `ResizeCanvas`
 
 ```csharp
 image.Mutate(ctx => ctx
@@ -50,10 +50,10 @@ Opt-in [`ChromaFx.PixelArt`](./packages) is **not** in the meta-package. After `
 |--------|----------------|
 | EPX | `Scale2x`, `Scale3x`, `Scale4x`, `Scale8x` |
 | HQX | `Hq2x`, `Hq3x`, `Hq4x` (may blend) |
-| cleanEdge | `CleanEdge(scale)` — edge/line reconstruction (default 4×) |
+| cleanEdge | `CleanEdge(scale, lineWidth?, similarThreshold?, highestColor?)` — edge/line reconstruction (default 4×) |
 | Eagle | `Eagle`, `SuperEagle` (SuperEagle may blend) |
 | SaI | `Scale2xSaI`, `Super2xSaI` (may blend) |
-| Rotation | `RotateSprite(degrees)` — RotSprite (similarity Scale2x → 8×); `CleanEdgeRotate(degrees)` — cleanEdge sample-through. Both use a 1× AABB canvas, exact cardinal remaps, and opaque-black empty fill by default (`emptyColor` optional). |
+| Rotation | `RotateSprite(degrees, emptyColor?)` — RotSprite (similarity Scale2x → 8×); `CleanEdgeRotate(degrees, emptyColor?, lineWidth?, …)` — cleanEdge sample-through. Both use a 1× AABB canvas, exact cardinal remaps, and opaque-black empty fill by default. |
 
 ```csharp
 image.Mutate(ctx => ctx.Scale2x());

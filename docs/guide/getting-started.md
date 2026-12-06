@@ -3,7 +3,7 @@
 Install the meta-package and start with `Image.Load` / `Mutate` / `Clone` / `Save`.
 
 ::: tip 0.x line
-Current line is **0.7.1** on NuGet (tag-only releases). API may still change before 1.0. See the [library changelog](https://github.com/chromafx/chromafx/blob/master/CHANGELOG.md).
+NuGet gallery is **0.7.1**; master is the **0.8 / 1.0-candidate** break batch (tag-only releases). See the [library changelog](https://github.com/chromafx/chromafx/blob/master/CHANGELOG.md) and [packages](./packages) for the SemVer promise after 1.0.
 :::
 
 ## Install
@@ -50,5 +50,5 @@ Prefer `ChromaFx` for new apps. Pull Core / IO / Processing separately when you 
 - [Processing](./processing) — Mutate, Clone, Terminal / HTML art
 - [Filters](./filters) — fluent helpers and catalog
 - [Formats & encoders](./formats) — JPEG/PNG/GIF/BMP/TGA/TIFF/ICO and plugins
-- [Migration](./migration) — Structure.Sketching-era removals and 0.7.0 soft-freeze renames
+- [Migration](./migration) — Structure.Sketching-era removals, soft-freeze renames, and the 0.8 final break batch
 - [ChromaLab](https://github.com/chromafx/chromalab/releases) — desktop showcase (download zips; not a NuGet package)

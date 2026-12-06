@@ -14,7 +14,7 @@ var copy = image.Clone(ctx => ctx.Rotate(90).Invert());
 
 ## Fluent context
 
-Core ops live on `IImageProcessingContext` (including `Grayscale()`). More filters arrive via extensions (`BoxBlur`, `Saturation`, `Dilate`, `Greyscale` alias, …). Escape hatch:
+Core ops live on `IImageProcessingContext` (including `Grayscale()`). More filters arrive via extensions (`BoxBlur`, `Saturation`, `Dilate`, …). Escape hatch:
 
 ```csharp
 image.Mutate(ctx => ctx.Apply(myFilter));

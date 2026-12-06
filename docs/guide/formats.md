@@ -1,6 +1,6 @@
 # Formats & encoders
 
-Current NuGet line is **0.7.1** (published from version tags only). SemVer 0.x may still change before 1.0.
+NuGet gallery is **0.7.1** until **0.8.0** tags. Master is the **0.8 / 1.0-candidate** break batch (tag-only releases).
 
 Built-in managed codecs: **BMP**, **PNG**, **JPEG**, **GIF** (including animation), **TGA**, **TIFF** (first page), and **ICO**.
 
@@ -61,11 +61,11 @@ GIF still/animation encode builds its palette with the shared Core octree quanti
 
 JPEG and PNG decode read orientation tag 274 and bake values 1–8 into the pixels, so a phone photo loads upright.
 
-`Image.Metadata` holds optional EXIF (raw TIFF IFD) and XMP (**provisional** before 1.0; bag is never null — use `SetMetadata` / `ClearMetadata` to replace). Still JPEG/PNG/TIFF and Native still WebP/AVIF/JPEG XL populate the bag on decode and write it back with orientation forced to **1** (pixels stay upright). Assign `image.Metadata.Exif` / `Xmp` before save to inject (`Exif` clones on get/set). TIFF/WebP/AVIF bake orientation on decode (AVIF also maps lone `irot`/`imir`; JPEG XL uses libjxl’s reorientation). Animated Native encodes stay pixels-only.
+`Image.Metadata` holds optional EXIF (raw TIFF IFD) and XMP (opaque bag; never null — use `SetMetadata` / `ClearMetadata` to replace). Still JPEG/PNG/TIFF and Native still WebP/AVIF/JPEG XL populate the bag on decode and write it back with orientation forced to **1** (pixels stay upright). Assign `image.Metadata.Exif` / `Xmp` before save to inject (`Exif` clones on get/set). TIFF/WebP/AVIF bake orientation on decode (AVIF also maps lone `irot`/`imir`; JPEG XL uses libjxl’s reorientation). Animated Native encodes stay pixels-only. Typed EXIF models are deferred past 1.0.
 
 ## WebP, AVIF, and JPEG XL
 
-Opt-in [`ChromaFx.Native`](./packages) registers WebP, AVIF, and JPEG XL when the package is referenced. Their ids are `NativeFormats.WebP`, `Avif`, and `JpegXl` (`webp`, `avif`, `jxl`), not members of `ManagedFormats`. Still and animated IO are on NuGet **0.6.7+** (`Animation.Load` / `Save`; `Image.Load` → frame 0; typed `IAnimationEncoder` on the Native encoders).
+Opt-in [`ChromaFx.Native`](./packages) registers WebP, AVIF, and JPEG XL when the package is referenced. Their ids are `NativeFormats.WebP`, `Avif`, and `Jxl` (`webp`, `avif`, `jxl`), not members of `ManagedFormats`. Still and animated IO are on NuGet **0.6.7+** (`Animation.Load` / `Save`; `Image.Load` → frame 0; typed `IAnimationEncoder` on the Native encoders).
 
 ```csharp
 using ChromaFx.Native;
@@ -76,12 +76,12 @@ var webp = image.ToByteArray(NativeFormats.WebP);
 image.Save("lossless.webp", new WebPEncoder { Lossless = true });
 image.Save("out.avif", new AvifEncoder { Quality = 60 });
 image.Save("out.jxl", new JxlEncoder { Quality = 75 });
-var jxl = image.ToByteArray(NativeFormats.JpegXl);
+var jxl = image.ToByteArray(NativeFormats.Jxl);
 image.Save("lossless.jxl", new JxlEncoder { Lossless = true });
 var still = Image.Load("photo.avif");
 ```
 
-`WebPEncoder.Quality` defaults to 75 and is ignored when `Lossless` is set. `AvifEncoder.Quality` defaults to 60. `AvifEncoder.Lossless` writes full-range 4:4:4 with an identity matrix; lossy AVIF is 4:2:0. `JxlEncoder.Quality` defaults to 75. Lossy distance is `(100 - quality) / 10`. `Lossless`, and quality 100, write distance 0. A later `ImageFormats.Register` wins for `Save` by extension and for `NativeFormats.WebP` / `Avif` / `JpegXl`. Native binaries ship inside the package for linux-x64, linux-arm64, osx-arm64, win-x64, and win-arm64.
+`WebPEncoder.Quality` defaults to 75 and is ignored when `Lossless` is set. `AvifEncoder.Quality` defaults to 60. `AvifEncoder.Lossless` writes full-range 4:4:4 with an identity matrix; lossy AVIF is 4:2:0. `JxlEncoder.Quality` defaults to 75. Lossy distance is `(100 - quality) / 10`. `Lossless`, and quality 100, write distance 0. A later `ImageFormats.Register` wins for `Save` by extension and for `NativeFormats.WebP` / `Avif` / `Jxl`. Native binaries ship inside the package for **linux-x64**, **linux-arm64**, **osx-arm64**, **win-x64**, and **win-arm64** (no **osx-x64**). Native ABI tracks the NuGet package version (rebuild `native/build.sh` when upgrading the package).
 
 ## Plugins
 

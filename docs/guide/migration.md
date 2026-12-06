@@ -27,7 +27,15 @@ ChromaFx removed several Structure.Sketching-era APIs. Prefer `Mutate` / `Clone`
 
 | Removed / old | Use instead |
 |---------------|-------------|
-| `Scale2xHelpers.ApplyPasses(image, passCount)` | `PixelArt2xHelpers.ApplyPasses(image, PixelArt2xAlgorithm.Scale2x, passCount)` |
+| `Scale2xHelpers.ApplyPasses(image, passCount)` | Fluent `Scale4x` / `Scale8x` (or `Scale2x` twice/thrice); `PixelArt2xHelpers` removed from public API in **0.8.0** |
+
+### Final break batch (0.8.0) — 1.0 candidate
+
+| Removed / old | Use instead |
+|---------------|-------------|
+| `IImageProcessingContext.Greyscale()` | `Grayscale()` |
+| `PixelArt2xHelpers` / `PixelArt2xAlgorithm` | Fluent / typed filters (`Scale2x`, `Scale4x`, `Scale8x`, `Eagle`, …) |
+| `NativeFormats.JpegXl` | `NativeFormats.Jxl` (id string still `jxl`) |
 
 ### Soft-freeze follow-up (0.7.1)
 
@@ -46,7 +54,7 @@ ChromaFx removed several Structure.Sketching-era APIs. Prefer `Mutate` / `Clone`
 | `GetFrameDelay(int)` → `short` | `GetFrameDelayCs(int)` or `GetFrameDelay(int)` → `TimeSpan` |
 | `SetFrameDelay(int, short)` / `SetAllFrameDelays(short)` | `SetFrameDelayCs` / `SetAllFrameDelaysCs`; `SetFrameDelay(int, TimeSpan)` |
 | `Scale` (affine resampling filter) | `AffineScale` (or fluent `Resize` for general sizing) |
-| `IImageProcessingContext.Greyscale()` | `Grayscale()` (`Greyscale()` remains an extension alias) |
+| `IImageProcessingContext.Greyscale()` | `Grayscale()` (alias removed in **0.8.0**) |
 | `DecodeLimits.Ensure*` (public) | **internal** — codecs/hosts via first-party friends; apps use `Push` / `Load(..., limits)` |
 | `ChromaFx.Processing.Numerics.Random` | **internal** — use `System.Random` in your own code |
 | Built-in `BmpFormat` / `PngFormat` / … / `FormatBase` / Native `WebPFormat`… | Prefer `ImageFormats` + typed `*Encoder`s / `IImageFormat` plugins |
