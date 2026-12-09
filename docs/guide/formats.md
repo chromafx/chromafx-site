@@ -53,7 +53,7 @@ Path `Save` / `SaveAsync` without a key pick the **last** registered format that
 
 ## Typed encoders
 
-Encoders live under `ChromaFx.IO.Encoders` — `JpegEncoder` (`Quality`), `PngEncoder`, `BmpEncoder`, `GifEncoder` (also `IAnimationEncoder`), `TgaEncoder`, `TiffEncoder`, `IcoEncoder`.
+Encoders live under `ChromaFx.IO.Encoders` — `JpegEncoder` (`Quality`, `Subsample` default **4:2:0**; use `JpegChromaSubsample.Ratio444` for no chroma downsampling), `PngEncoder`, `BmpEncoder`, `GifEncoder` (also `IAnimationEncoder`), `TgaEncoder`, `TiffEncoder`, `IcoEncoder`.
 
 GIF still/animation encode builds its palette with the shared Core octree quantizer (same algorithm as Processing `Quantize`; the `Octree` type is internal). Transparent-index plumbing stays GIF-specific in IO.
 
