@@ -1,10 +1,10 @@
 # Packages
 
-NuGet gallery line is **0.8.0**, the final break batch and 1.0 API candidate. Master heads toward **0.9 / 1.0** (tag-only releases).
+NuGet gallery line is **0.8.1**, the 1.0 API candidate (0.8.x may still carry breaks; see migration). Master heads toward **0.9 / 1.0-rc** (API freeze) (tag-only releases).
 
 ### API stability (1.0 candidate)
 
-**0.8** is the last planned breaking reshape before **1.0**. Master after the break batch is treated as **API frozen** for RC/dogfood (additive-only unless a must-fix break). Prefer a short **0.9.0** “frozen” tag before **1.0.0** when you ship.
+**0.8.x** is the last breaking line before **1.0** (0.8.1 carried late JPEG / `GaussianBlur` breaks found while dogfooding). The API freeze is declared with **0.9.0** (or `1.0.0-rc`); after that, additive-only unless a must-fix break, then **1.0.0**.
 
 ### SemVer after 1.0
 

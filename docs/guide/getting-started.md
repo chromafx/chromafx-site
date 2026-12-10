@@ -3,7 +3,7 @@
 Install the meta-package and start with `Image.Load` / `Mutate` / `Clone` / `Save`.
 
 ::: tip 0.x line
-NuGet gallery is **0.8.0**, the final break batch and 1.0 API candidate; master heads toward **0.9 / 1.0** (tag-only releases). See the [library changelog](https://github.com/chromafx/chromafx/blob/master/CHANGELOG.md) and [packages](./packages) for the SemVer promise after 1.0.
+NuGet gallery is **0.8.1**, the 1.0 API candidate (0.8.x may still carry breaks; see migration); master heads toward **0.9 / 1.0-rc** (API freeze) (tag-only releases). See the [library changelog](https://github.com/chromafx/chromafx/blob/master/CHANGELOG.md) and [packages](./packages) for the SemVer promise after 1.0.
 :::
 
 ## Install
