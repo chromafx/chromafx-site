@@ -1,6 +1,6 @@
 # Formats & encoders
 
-NuGet gallery is **0.7.1** until **0.8.0** tags. Master is the **0.8 / 1.0-candidate** break batch (tag-only releases).
+NuGet gallery is **0.8.0**, the final break batch and 1.0 API candidate. Master heads toward **0.9 / 1.0** (tag-only releases).
 
 Built-in managed codecs: **BMP**, **PNG**, **JPEG**, **GIF** (including animation), **TGA**, **TIFF** (first page), and **ICO**.
 

@@ -1,6 +1,6 @@
 # Packages
 
-NuGet gallery line is **0.7.1** until **0.8.0** is tagged. Master is the **0.8 / 1.0-candidate** final break batch (tag-only releases).
+NuGet gallery line is **0.8.0**, the final break batch and 1.0 API candidate. Master heads toward **0.9 / 1.0** (tag-only releases).
 
 ### API stability (1.0 candidate)
 
