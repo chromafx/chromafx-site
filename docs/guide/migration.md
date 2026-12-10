@@ -29,6 +29,13 @@ ChromaFx removed several Structure.Sketching-era APIs. Prefer `Mutate` / `Clone`
 |---------------|-------------|
 | `Scale2xHelpers.ApplyPasses(image, passCount)` | Fluent `Scale4x` / `Scale8x` (or `Scale2x` twice/thrice); `PixelArt2xHelpers` removed from public API in **0.8.0** |
 
+### Late break batch (0.8.1)
+
+| Removed / old | Use instead |
+|---------------|-------------|
+| JPEG encode **4:4:4** chroma (prior default) | Default is now **4:2:0**. Opt into `new JpegEncoder { Subsample = JpegChromaSubsample.Ratio444 }` for prior behavior |
+| `GaussianBlur` ≈ 3× `BoxBlur(size)`; fluent float as box size | Real separable Gaussian; ctor/`GaussianBlur(float)` take **sigma** (`radius = ⌈3σ⌉`). Use `BoxBlur` for box blur |
+
 ### Final break batch (0.8.0) — 1.0 candidate
 
 | Removed / old | Use instead |
@@ -36,8 +43,6 @@ ChromaFx removed several Structure.Sketching-era APIs. Prefer `Mutate` / `Clone`
 | `IImageProcessingContext.Greyscale()` | `Grayscale()` |
 | `PixelArt2xHelpers` / `PixelArt2xAlgorithm` | Fluent / typed filters (`Scale2x`, `Scale4x`, `Scale8x`, `Eagle`, …) |
 | `NativeFormats.JpegXl` | `NativeFormats.Jxl` (id string still `jxl`) |
-| JPEG encode **4:4:4** chroma (prior default) | Default is now **4:2:0**. Opt into `new JpegEncoder { Subsample = JpegChromaSubsample.Ratio444 }` for prior behavior |
-| `GaussianBlur` ≈ 3× `BoxBlur(size)`; fluent float as box size | Real separable Gaussian; ctor/`GaussianBlur(float)` take **sigma** (`radius = ⌈3σ⌉`). Use `BoxBlur` for box blur |
 
 ### Soft-freeze follow-up (0.7.1)
 
