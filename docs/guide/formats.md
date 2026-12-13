@@ -1,8 +1,6 @@
 # Formats & encoders
 
-NuGet gallery is **0.8.1**, the 1.0 API candidate (0.8.x may still carry breaks; see migration). Master heads toward **0.9 / 1.0-rc** (API freeze) (tag-only releases).
-
-Built-in managed codecs: **BMP**, **PNG**, **JPEG**, **GIF** (including animation), **TGA**, **TIFF** (first page), and **ICO**.
+Built-in managed codecs: **BMP**, **PNG**, **JPEG**, **GIF** (including animation), **TGA**, **TIFF** (first page), and **ICO**. Current NuGet line and opt-in packs: [packages](./packages).
 
 ## Loading
 
@@ -65,7 +63,7 @@ JPEG and PNG decode read orientation tag 274 and bake values 1–8 into the pixe
 
 ## WebP, AVIF, and JPEG XL
 
-Opt-in [`ChromaFx.Native`](./packages) registers WebP, AVIF, and JPEG XL when the package is referenced. Their ids are `NativeFormats.WebP`, `Avif`, and `Jxl` (`webp`, `avif`, `jxl`), not members of `ManagedFormats`. Still and animated IO are on NuGet **0.6.7+** (`Animation.Load` / `Save`; `Image.Load` → frame 0; typed `IAnimationEncoder` on the Native encoders).
+Opt-in [`ChromaFx.Native`](./packages) registers WebP, AVIF, and JPEG XL when the package is referenced. Their ids are `NativeFormats.WebP`, `Avif`, and `Jxl` (`webp`, `avif`, `jxl`), not members of `ManagedFormats`. Still and animated IO use `Animation.Load` / `Save` (`Image.Load` → frame 0; typed `IAnimationEncoder` on the Native encoders).
 
 ```csharp
 using ChromaFx.Native;
