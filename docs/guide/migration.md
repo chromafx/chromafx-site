@@ -1,6 +1,6 @@
 # Migration
 
-ChromaFx removed several Structure.Sketching-era APIs. Prefer `Mutate` / `Clone`, typed encoders, and `ImageFormats` — nothing is marked obsolete; call sites must update.
+ChromaFx removed several Structure.Sketching-era APIs. Prefer `Mutate` / `Clone`, typed encoders, and `ImageFormats`. Removed APIs are not kept as obsolete shims; call sites must update.
 
 | Removed | Use instead |
 |---------|-------------|
@@ -28,6 +28,14 @@ ChromaFx removed several Structure.Sketching-era APIs. Prefer `Mutate` / `Clone`
 | Removed / old | Use instead |
 |---------------|-------------|
 | `Scale2xHelpers.ApplyPasses(image, passCount)` | Fluent `Scale4x` / `Scale8x` (or `Scale2x` twice/thrice); `PixelArt2xHelpers` removed from public API in **0.8.0** |
+
+### Additive release (0.8.2)
+
+No removals; defaults reproduce 0.8.1 output.
+
+| Obsolete | Use instead |
+|----------|-------------|
+| Quantizer `Strength` property (Processing `Quantize`, Retro `WebSafeQuantize` / `CgaQuantize` / `EgaQuantize` / `VgaQuantize` / `BadWebScale`) | `DitherStrength` (same value; ctor `strength:` named argument unchanged) |
 
 ### Late break batch (0.8.1)
 

@@ -8,13 +8,30 @@ On `IImageProcessingContext`:
 
 `Apply`, `Resize`, `Rotate`, `Crop`, `Flip`, `Invert`, `Brightness`, `Contrast`, `Gamma`, `Grayscale`, `GaussianBlur`, `Sharpen`, `Threshold`, `DrawRectangle`, `DrawEllipse`
 
-Extensions: `Grayscale601`, `BlackWhite`, `RedChannel` / `GreenChannel` / `BlueChannel`, `ColorMatrix`, `Replace`, `Threshold(color1, color2, t)`, `BoxBlur`, `Saturation`, `Hue`, `Dilate`, `Erode`, `MorphOpen`, `MorphClose`, `Noise`, `FilmGrain`, `Pixelate`, `Sepia`, `Emboss`, `SobelEmboss`, `StretchContrast`, `Equalize`, `AdaptiveEqualize`, `Logarithm`, `Levels`, `Curves`, `Alpha`, `KelvinTint`, `Tint`, `WhiteBalance`, `AutoWhiteBalance`, `Kodachrome`, `Polaroid`, `Lomograph`, `Median`, `Kuwahara`, `SnnBlur`, `Unsharp`, `Posterize`, `Solarize`, `Jitter`, `Glow`, `Vignette`, `Blend` (optional `BlendMode`), `AdaptiveThreshold`, `Canny`, `EdgeDetect`, `Duotone`, `Colorize`, `MotionBlur`, `ShadowsHighlights`, `OilPaint`, `Quantize`, `DrawLine`, `DrawPolygon`, `DrawPolyline`, `FloodFill`, `Skew`, `Perspective`, `Translate`, `ResizeCanvas`
+Extensions: `Grayscale601`, `BlackWhite`, `RedChannel` / `GreenChannel` / `BlueChannel`, `ColorMatrix`, `Replace`, `Threshold(color1, color2, t)`, `BoxBlur`, `Saturation`, `Hue`, `Dilate`, `Erode`, `MorphOpen`, `MorphClose`, `Noise`, `FilmGrain`, `Pixelate`, `Sepia`, `Emboss`, `SobelEmboss`, `StretchContrast`, `Equalize`, `AdaptiveEqualize`, `Logarithm`, `Levels`, `Curves`, `Alpha`, `KelvinTint`, `Tint`, `WhiteBalance`, `AutoWhiteBalance`, `Kodachrome`, `Polaroid`, `Lomograph`, `Median`, `Kuwahara`, `SnnBlur`, `Unsharp`, `Posterize`, `Solarize`, `Jitter`, `Glow`, `Vignette`, `Blend` (optional `BlendMode`), `AdaptiveThreshold`, `Canny`, `EdgeDetect`, `Duotone`, `Colorize`, `MotionBlur`, `ShadowsHighlights`, `OilPaint`, `Quantize`, `DrawLine`, `DrawPolygon`, `DrawPolyline`, `FloodFill`, `DrawText`, `DrawImage`, `Skew`, `Perspective`, `Translate`, `ResizeCanvas`, `ResizeFit`, `ResizeFitMaxEdge`, `ResizeCover`, `ResizePad`, `CropToAspect`, `ChromaBleed`, `ChromaNoise`, `LumaSharpen`, `ChromaSubsample`, `LinearGradient`, `RadialGradient`, `GradientMap`, `ChannelCurves`, `Lut3D`, `Exposure`, `SoftClip`, `LensDistortion`, `RowShift`, `DisplacementMap`, `Bilateral`, `SaltAndPepper`, `LumaNoise`
 
 ```csharp
 image.Mutate(ctx => ctx
     .Resize(800, 600)
     .BoxBlur()
     .Apply(new Unsharp()));
+```
+
+`Apply(filter, amount)` mixes any filter's output with the original (`0` = untouched, `1` = full effect). Seeded filters (`Noise`, `Jitter`, `RowShift` jitter, `SaltAndPepper`, `LumaNoise`) take `seed:`; the same seed gives the same output on any thread count. `Mutate` / `Clone` also accept a `CancellationToken`.
+
+```csharp
+using ChromaFx.Processing.Filters.Effects;
+using ChromaFx.Processing.Filters.Normalization;
+
+var lut = Lut3D.FromCube(File.ReadAllText("film.cube"));
+var sunset = new ColorGradient(Color.Navy, Color.Orange);
+
+image.Mutate(ctx => ctx
+    .ResizeCover(1200, 630)
+    .Exposure(0.5f, softClipKnee: 0.8f)
+    .Lut3D(lut, amount: 0.7f)
+    .GradientMap(sunset, amount: 0.25f)
+    .LumaNoise(0.04f, seed: 42));
 ```
 
 ## Catalog
@@ -27,18 +44,18 @@ Base / helper types (`*FilterBase`, `ColorMatrix`, `ConvolutionFilter`, …) are
 | Binary | `Threshold`, `AdaptiveThreshold`, `NonMaximalSuppression` |
 | Color | `Brightness`, `Contrast`, `Gamma`, `Hue`, `Saturation`, `KelvinTint` (Helland illuminant tint; not WB), `Tint` (green↔magenta), `WhiteBalance`, `AutoWhiteBalance` (GrayWorld / WhitePatch), `Alpha`, `BlackWhite`, `Grayscale601`, `Grayscale709`, channel filters (`RedChannel` / `GreenChannel` / `BlueChannel`), `Sepia`, `Kodachrome`, `Lomograph` / `LomographMatrix`, `Polaroid` / `PolaroidMatrix`, color-blindness sims (`Achromatomaly` / `Achromatopsia`, `Deuteranomaly` / `Deuteranopia`, `Protanomaly` / `Protanopia`, `Tritanomaly` / `Tritanopia`) |
 | Convolution | `BoxBlur`, `Sharpen`, `SharpenLess`, `Emboss`, `SobelEmboss`, `Prewitt`, `Scharr`, `Kirsch`, `Kayyali`, `Robinson`, `RobertsCross`, `LaplaceEdgeDetection`, `LaplacianOfGaussianEdgeDetector` |
-| Drawing | `Line`, `DrawRectangle`, `Ellipse`, `Polygon`, `Polyline`, `FloodFill` |
-| Effects | `Invert`, `Posterize`, `Solarize`, `Pixelate`, `Noise`, `FilmGrain`, `Jitter`, `Replace`, `SinWave`, `Pointillism`, `Turbulence`, `Duotone`, `Colorize`, `MotionBlur`, `ShadowsHighlights`, `OilPaint` |
+| Drawing | `Line`, `DrawRectangle`, `Ellipse`, `Polygon`, `Polyline`, `FloodFill`, `DrawText` (+ `BitmapFont`) |
+| Effects | `Invert`, `Posterize`, `Solarize`, `Pixelate`, `Noise`, `FilmGrain`, `Jitter`, `Replace`, `SinWave`, `Pointillism`, `Turbulence`, `Duotone`, `Colorize`, `MotionBlur`, `ShadowsHighlights`, `OilPaint`, `RowShift`, `SaltAndPepper`, `LumaNoise`, YCbCr (`ChromaBleed`, `ChromaNoise`, `LumaSharpen`, `ChromaSubsample`), gradients (`LinearGradient`, `RadialGradient`, `GradientMap` over a `ColorGradient`) |
 | Morphology | `Dilate`, `Erode`, `MorphOpen`, `MorphClose` |
-| Normalization | `Equalize`, `AdaptiveEqualize`, `StretchContrast`, `Logarithm`, `Gamma`, `Levels`, `Curves` |
-| Overlays | `Blend` (+ `BlendMode`), `Glow`, `Vignette` |
+| Normalization | `Equalize`, `AdaptiveEqualize`, `StretchContrast`, `Logarithm`, `Gamma`, `Levels`, `Curves`, `ChannelCurves`, `Lut3D` (`.cube` via `Lut3D.FromCube`), `Exposure`, `SoftClip` |
+| Overlays | `Blend` (+ `BlendMode`: Normal, Multiply, Screen, Overlay, SoftLight, Lighten, Darken, Add, ColorDodge, ColorBurn, HardLight, Difference, Color, Luminosity; `BlendOverlaySizing`: Stretch / Fit / Cover), `Glow`, `Vignette` |
 | Pipelines | `GaussianBlur`, `CannyEdgeDetection`, `EdgeDetect`, `BumpMap`, `NormalMap`, `Polaroid`, `Lomograph` |
-| Quantize | `Quantize` (+ `DitherMethod`: None / Bayer4x4 / Bayer8x8 / FloydSteinberg) |
-| Resampling | `Resize`, `ResizeCanvas`, `Crop`, `Flip`, `Rotate`, `AffineScale` (affine; prefer `Resize`), `Skew`, `Perspective`, `Translate`, `AffineTransformation`. Kernels via `ResamplingFilter` enum (concrete kernel types are internal). |
+| Quantize | `Quantize` — adaptive (`colorCount`) or fixed palette (`IReadOnlyList<Color>`, optional `useLab`, `serpentine`). `DitherMethod`: None, Bayer2x2 / 4x4 / 8x8, BlueNoise, FloydSteinberg, Atkinson, JarvisJudiceNinke, Stucki, Sierra, SierraLite |
+| Resampling | `Resize`, `ResizeCanvas`, `Crop`, `Flip`, `Rotate`, `AffineScale` (affine; prefer `Resize`), `Skew`, `Perspective`, `Translate`, `AffineTransformation`, `LensDistortion` (barrel `+` / pincushion `−`), `DisplacementMap`. Kernels via `ResamplingFilter` enum (concrete kernel types are internal). |
 | Sharpening | `Unsharp` |
-| Smoothing | `Median`, `Kuwahara`, `SnnBlur` |
+| Smoothing | `Median`, `Kuwahara`, `SnnBlur`, `Bilateral` |
 
-Drawing via fluent API today: `DrawRectangle` / `DrawEllipse` / `DrawLine` / `DrawPolygon` / `DrawPolyline` / `FloodFill`. Fill color alpha is composited; stroke width 1 is Xiaolin Wu AA; thicker strokes use a soft circular brush; ellipse edges are AA’d (polygon fills stay hard-edged).
+Drawing via fluent API today: `DrawRectangle` / `DrawEllipse` / `DrawLine` / `DrawPolygon` / `DrawPolyline` / `FloodFill` / `DrawText` / `DrawImage`. Fill color alpha is composited; stroke width 1 is Xiaolin Wu AA; thicker strokes use a soft circular brush; ellipse edges are AA’d (polygon fills stay hard-edged). `DrawText` renders a `BitmapFont` loaded from BDF (`BitmapFont.FromBdf`) or a fixed-grid glyph atlas.
 
 Full sources: [`Filters/`](https://github.com/chromafx/chromafx/tree/master/src/ChromaFx.Processing/Filters) in the library repo. Visual samples: [filter gallery](./gallery).
 
@@ -74,7 +91,7 @@ Opt-in [`ChromaFx.Retro`](./packages) is **not** in the meta-package. After `dot
 | VGA 6-bit DAC levels (or Adaptive256 = Mode 13h-style 256 of ~262 144) | `VgaQuantize(mode?, dither?, strength?)` |
 | Bad web scale (NN down→up) | `BadWebScale(factor?, webSafe?, dither?, strength?)` |
 | Soft bevel (lighten/darken edges) | `Bevel(depth?, style?, expandCanvas?, strength?)` |
-| Mode resolution snap | `RetroMode(width?, height?)` (default 320×200, nearest-neighbor) |
+| Mode resolution snap | `RetroMode(width?, height?, aspectMode?)` (default 320×200 stretch, nearest-neighbor) |
 | Rotated circular-dot halftone | `Halftone(cellSize?, angleDegrees?, strength?)` |
 | Horizontal CRT-style scanlines | `Scanlines(strength?, spacing?)` |
 | Stylized CRT (barrel + scanlines + bloom + RGB mask + vignette) | `Crt(strength?, curvature?, mask?, scanlineStrength?, scanlineSpacing?, border?)` — OOB barrel fill defaults to opaque black; pass transparent/`Color` for clear or custom bezel |
@@ -83,7 +100,7 @@ Opt-in [`ChromaFx.Retro`](./packages) is **not** in the meta-package. After `dot
 | Plastic wrap / jelly sheen | `PlasticWrap(strength?)` |
 | JPEG macroblock crush | `JpegBlocks(blockSize?, strength?)` |
 | Purple fringe / CA look-alike | `ChromaticAberration(amount?, strength?)` |
-| Digicam flash glare + cross streak | `CcdBloom(threshold?, radius?, strength?)` |
+| Digicam flash glare + cross streak | `CcdBloom(threshold?, radius?, strength?, knee?, relativeRadius?)` |
 | Page curl | `PageCurl(amount?, fromRight?)` |
 | Twirl / pinch / sphere warp | `Warp(mode?, amount?, radius?, centerX?, centerY?)` |
 | Glass lens | `GlassLens(refraction?, radius?, centerX?, centerY?, rim?)` |
@@ -94,11 +111,14 @@ Opt-in [`ChromaFx.Retro`](./packages) is **not** in the meta-package. After `dot
 | Plasma | `Plasma(strength?, scale?, time?)` |
 | Fire | `Fire(strength?, seed?, cooling?, imageInfluence?)` — demoscene fire; optional `imageInfluence` (0 = classic RNG sparks, 1 = luma-seeded heat) |
 
-Alpha is preserved on palette snaps. Optional ordered dither: Core `OrderedDitherMethod.None` (default), `Bayer4x4`, `Bayer8x8`; `strength` ~0.3–0.6 is typical (Retro bias scale ~±127.5 at strength 1). Adaptive `Quantize` uses Processing `DitherMethod` (adds Floyd–Steinberg) with a milder Bayer scale (~±32). `JpegBlocks` is a fun NxN crush, not a DCT codec.
+Alpha is preserved on palette snaps. Optional ordered dither: Core `OrderedDitherMethod.None` (default), `Bayer2x2`, `Bayer4x4`, `Bayer8x8`, `BlueNoise`; `strength` ~0.3–0.6 is typical (Retro bias scale ~±127.5 at strength 1; read back via `DitherStrength`). Processing `Quantize` uses `DitherMethod` (adds error diffusion: Floyd–Steinberg, Atkinson, JJN, Stucki, Sierra, Sierra Lite) with a milder ordered scale (~±32). `JpegBlocks` is a fun NxN crush, not a DCT codec.
+
+`Palettes` (`ChromaFx.Retro`) has ready-made fixed palettes for Processing `Quantize`: `Ansi16`, `Win16`, `Mac16`, `Cga16`, `Green4`, `Mono2`, `WebSafe216`.
 
 ```csharp
 using ChromaFx.Core.Quantization;
 using ChromaFx.Processing.Filters;
+using ChromaFx.Retro;
 using ChromaFx.Retro.Filters;
 
 image.Mutate(ctx => ctx.WebSafeQuantize());
@@ -115,4 +135,5 @@ image.Mutate(ctx => ctx.PlasticWrap().JpegBlocks());
 image.Mutate(ctx => ctx.Warp(WarpMode.Twirl).PageCurl());
 image.Mutate(ctx => ctx.Plasma().Fire(0.7f));
 image.Mutate(ctx => ctx.Quantize(16, DitherMethod.Bayer4x4));
+image.Mutate(ctx => ctx.Quantize(Palettes.Mac16, DitherMethod.Atkinson, useLab: true));
 ```
