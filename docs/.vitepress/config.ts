@@ -61,6 +61,7 @@ export default defineConfig({
             { text: 'Getting started', link: '/guide/getting-started' },
             { text: 'Packages', link: '/guide/packages' },
             { text: 'Processing', link: '/guide/processing' },
+            { text: 'Text art', link: '/guide/textart' },
             { text: 'Filters', link: '/guide/filters' },
             { text: 'Filter gallery', link: '/guide/gallery' },
             { text: 'Formats & encoders', link: '/guide/formats' },

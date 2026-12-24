@@ -29,6 +29,18 @@ ChromaFx removed several Structure.Sketching-era APIs. Prefer `Mutate` / `Clone`
 |---------------|-------------|
 | `Scale2xHelpers.ApplyPasses(image, passCount)` | Fluent `Scale4x` / `Scale8x` (or `Scale2x` twice/thrice); `PixelArt2xHelpers` removed from public API in **0.8.0** |
 
+### Pre-1.0 batch (0.8.3, unreleased on `master`)
+
+| Removed / old | Use instead |
+|---------------|-------------|
+| `ChromaFx.Processing.Terminal` / `ChromaFx.Processing.HtmlArt` (in `ChromaFx.Processing` / meta-package) | Opt-in **`ChromaFx.TextArt`** package: `ChromaFx.TextArt.Terminal` / `ChromaFx.TextArt.Html` (add `dotnet add package ChromaFx.TextArt`; namespaces are no longer injected by the meta-package). Type names unchanged |
+| Quantizer `Strength` property (obsolete since 0.8.2; Processing `Quantize`, Retro `WebSafeQuantize` / `CgaQuantize` / `EgaQuantize` / `VgaQuantize` / `BadWebScale`) | `DitherStrength` |
+| Fluent `CropAspect(w, h)` | `CropToAspect(w, h)` (the name the 0.8.2 docs already used) |
+
+Behavior changes (no source break):
+
+- **Color/ICC:** pixels are sRGB-encoded by contract. Still-image decode now converts matrix/TRC RGB ICC profiles (Adobe RGB, Display P3, …) to sRGB and clears the profile; sRGB profiles are cleared without touching pixels; LUT-based and CMYK profiles round-trip (PNG/JPEG/TIFF/WebP). sRGB/unprofiled images decode byte-identically. New: `ImageMetadata.IccProfile`, `Oklab`/`Oklch` color spaces.
+
 ### Additive release (0.8.2)
 
 No removals; defaults reproduce 0.8.1 output.

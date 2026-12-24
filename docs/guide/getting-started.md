@@ -12,7 +12,6 @@ Current NuGet version, package layout, and SemVer promise: [packages](./packages
 dotnet add package ChromaFx
 ```
 
-
 Requires the **.NET 10** SDK. The meta-package injects common usings via `buildTransitive` props.
 
 ## Quick example
@@ -39,16 +38,17 @@ Image.Load("input.png")
 | `Load` / `Save`, encoders, `ImageFormats` | `ChromaFx.IO` |
 | `Mutate` / `Clone`, filters | `ChromaFx.Processing` |
 | Scale2x / Scale3x / Hq2x–4x / CleanEdge / Eagle / SaI / `RotateSprite` / `CleanEdgeRotate` | `ChromaFx.PixelArt` (opt-in; [details](./filters#pixelart-package)) |
-| Web-safe / CGA / EGA / VGA DAC quantize | `ChromaFx.Retro` (opt-in; [details](./filters#retro-package)) |
+| Retro palettes, dithering, and classic CRT/retro FX | `ChromaFx.Retro` (opt-in; [details](./filters#retro-package)) |
 | WebP / AVIF / JPEG XL (still + animated) | `ChromaFx.Native` (opt-in; [details](./formats#webp-avif-and-jpeg-xl)) |
 
-Prefer `ChromaFx` for new apps. Pull Core / IO / Processing separately when you want a smaller graph. Add `ChromaFx.PixelArt` for pixel-art upscaling or rotation, `ChromaFx.Retro` for retro palettes, and `ChromaFx.Native` for WebP, AVIF, or JPEG XL ([still + animated](./formats#webp-avif-and-jpeg-xl)).
+Prefer `ChromaFx` for new apps. Pull Core / IO / Processing separately when you want a smaller graph. Add `ChromaFx.PixelArt` for pixel-art upscaling or rotation, `ChromaFx.Retro` for retro palettes and FX, and `ChromaFx.Native` for WebP, AVIF, or JPEG XL ([still + animated](./formats#webp-avif-and-jpeg-xl)).
 
 ## Next
 
 - [Packages](./packages) — NuGet layout
-- [Processing](./processing) — Mutate, Clone, Terminal / HTML art
+- [Processing](./processing) — Mutate, Clone
+- [Text art](./textart) — Terminal / HTML art (opt-in `ChromaFx.TextArt`)
 - [Filters](./filters) — fluent helpers and catalog
 - [Formats & encoders](./formats) — JPEG/PNG/GIF/BMP/TGA/TIFF/ICO and plugins
-- [Migration](./migration) — Structure.Sketching-era removals, soft-freeze renames, and the 0.8 final break batch
+- [Migration](./migration) — breaking changes and renames across 0.x releases
 - [ChromaLab](https://github.com/chromafx/chromalab/releases) — desktop showcase (download zips; not a NuGet package)

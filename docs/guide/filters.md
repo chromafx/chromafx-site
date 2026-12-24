@@ -8,7 +8,7 @@ On `IImageProcessingContext`:
 
 `Apply`, `Resize`, `Rotate`, `Crop`, `Flip`, `Invert`, `Brightness`, `Contrast`, `Gamma`, `Grayscale`, `GaussianBlur`, `Sharpen`, `Threshold`, `DrawRectangle`, `DrawEllipse`
 
-Extensions: `Grayscale601`, `BlackWhite`, `RedChannel` / `GreenChannel` / `BlueChannel`, `ColorMatrix`, `Replace`, `Threshold(color1, color2, t)`, `BoxBlur`, `Saturation`, `Hue`, `Dilate`, `Erode`, `MorphOpen`, `MorphClose`, `Noise`, `FilmGrain`, `Pixelate`, `Sepia`, `Emboss`, `SobelEmboss`, `StretchContrast`, `Equalize`, `AdaptiveEqualize`, `Logarithm`, `Levels`, `Curves`, `Alpha`, `KelvinTint`, `Tint`, `WhiteBalance`, `AutoWhiteBalance`, `Kodachrome`, `Polaroid`, `Lomograph`, `Median`, `Kuwahara`, `SnnBlur`, `Unsharp`, `Posterize`, `Solarize`, `Jitter`, `Glow`, `Vignette`, `Blend` (optional `BlendMode`), `AdaptiveThreshold`, `Canny`, `EdgeDetect`, `Duotone`, `Colorize`, `MotionBlur`, `ShadowsHighlights`, `OilPaint`, `Quantize`, `DrawLine`, `DrawPolygon`, `DrawPolyline`, `FloodFill`, `DrawText`, `DrawImage`, `Skew`, `Perspective`, `Translate`, `ResizeCanvas`, `ResizeFit`, `ResizeFitMaxEdge`, `ResizeCover`, `ResizePad`, `CropToAspect`, `ChromaBleed`, `ChromaNoise`, `LumaSharpen`, `ChromaSubsample`, `LinearGradient`, `RadialGradient`, `GradientMap`, `ChannelCurves`, `Lut3D`, `Exposure`, `SoftClip`, `LensDistortion`, `RowShift`, `DisplacementMap`, `Bilateral`, `SaltAndPepper`, `LumaNoise`
+Extensions: `Grayscale601`, `BlackWhite`, `RedChannel` / `GreenChannel` / `BlueChannel`, `ColorMatrix`, `Replace`, `Threshold(color1, color2, t)`, `BoxBlur`, `Saturation`, `Hue`, `Dilate`, `Erode`, `MorphOpen`, `MorphClose`, `Noise`, `FilmGrain`, `Pixelate`, `Sepia`, `Emboss`, `SobelEmboss`, `StretchContrast`, `Equalize`, `AdaptiveEqualize`, `Logarithm`, `Levels`, `Curves`, `Alpha`, `KelvinTint`, `Tint`, `WhiteBalance`, `AutoWhiteBalance`, `Kodachrome`, `Polaroid`, `Lomograph`, `Median`, `Kuwahara`, `SnnBlur`, `Unsharp`, `Posterize`, `Solarize`, `Jitter`, `Glow`, `Vignette`, `Blend` (optional `BlendMode`), `AdaptiveThreshold`, `Canny`, `EdgeDetect`, `Duotone`, `Colorize`, `MotionBlur`, `ShadowsHighlights`, `OilPaint`, `Quantize`, `DrawLine`, `DrawPolygon`, `DrawPolyline`, `FloodFill`, `DrawText`, `DrawImage`, `Skew`, `Perspective`, `Translate`, `ResizeCanvas`, `ResizeFit`, `ResizeFitMaxEdge`, `ResizeCover`, `ResizePad`, `CropToAspect`, `ChromaBleed`, `ChromaNoise`, `LumaSharpen`, `ChromaSubsample`, `LinearGradient`, `RadialGradient`, `GradientMap`, `ChannelCurves`, `Lut3D`, `Exposure`, `SoftClip`, `LensDistortion`, `RowShift`, `DisplacementMap`, `Bilateral`, `SaltAndPepper`, `LumaNoise`, `Spotlight`, `Apply(filter, mask)`, `DustAndScratches`, `PaperTexture`, `Toner`, `DrawSevenSegment`
 
 ```csharp
 image.Mutate(ctx => ctx
@@ -17,7 +17,7 @@ image.Mutate(ctx => ctx
     .Apply(new Unsharp()));
 ```
 
-`Apply(filter, amount)` mixes any filter's output with the original (`0` = untouched, `1` = full effect). Seeded filters (`Noise`, `Jitter`, `RowShift` jitter, `SaltAndPepper`, `LumaNoise`) take `seed:`; the same seed gives the same output on any thread count. `Mutate` / `Clone` also accept a `CancellationToken`.
+`Apply(filter, amount)` mixes any filter's output with the original (`0` = untouched, `1` = full effect). Seeded filters (`Noise`, `Jitter`, `RowShift` jitter, `SaltAndPepper`, `LumaNoise`, `DustAndScratches`, `PaperTexture`, `Toner`) take `seed:`; the same seed gives the same output on any thread count. `Mutate` / `Clone` also accept a `CancellationToken`.
 
 ```csharp
 using ChromaFx.Processing.Filters.Effects;
@@ -34,6 +34,23 @@ image.Mutate(ctx => ctx
     .LumaNoise(0.04f, seed: 42));
 ```
 
+### Masks, lighting, and print textures
+
+`Apply(filter, mask, amount)` limits any same-size filter to a `Mask` (`ChromaFx.Processing.Filters.Overlays`): `Mask.Radial`, `Mask.Linear`, `Mask.Luma`, or `Mask.FromImage`, with `Invert()` to flip. Mask weights come from the unfiltered input. Positions are normalized (0–1) and radii use short-side units, so the same settings fit any resolution.
+
+`Spotlight` brightens a soft pool of light and darkens the falloff around it. With `autoCenter: true` it centers on `ImageAnalysis.EstimateSubject(image)` (`ChromaFx.Processing.Analysis`), a saliency-weighted heuristic that also returns a `Confidence` and, with `skinBoost`, favors skin tones. `DustAndScratches`, `PaperTexture`, and `Toner` (a photocopy look) are seeded and size-independent. `DrawSevenSegment` draws an LCD-style readout (digits, `A`–`F`, `-`, `:`, `.`, `'`) with optional skew and glow. `BitmapFonts.Classic8x8` (a bundled public-domain ASCII 8×8 font) and `BitmapFonts.SevenSegment(height)` plug into `DrawText`.
+
+```csharp
+using ChromaFx.Processing.Filters.Overlays;
+using ChromaFx.Processing.Filters.Pipelines;
+
+image.Mutate(ctx => ctx
+    .Spotlight(0.6f, autoCenter: true)
+    .Apply(new GaussianBlur(6), Mask.Radial(innerRadius: 0.25f, outerRadius: 0.6f).Invert())
+    .DustAndScratches(0.4f, 0.2f, seed: 7)
+    .DrawSevenSegment("'98 12 24", 24, 24, 28, Color.Orange, glow: 0.6f));
+```
+
 ## Catalog
 
 Base / helper types (`*FilterBase`, `ColorMatrix`, `ConvolutionFilter`, …) are omitted. Resampling kernels are selected via the `ResamplingFilter` enum (concrete kernel types are internal).
@@ -44,11 +61,11 @@ Base / helper types (`*FilterBase`, `ColorMatrix`, `ConvolutionFilter`, …) are
 | Binary | `Threshold`, `AdaptiveThreshold`, `NonMaximalSuppression` |
 | Color | `Brightness`, `Contrast`, `Gamma`, `Hue`, `Saturation`, `KelvinTint` (Helland illuminant tint; not WB), `Tint` (green↔magenta), `WhiteBalance`, `AutoWhiteBalance` (GrayWorld / WhitePatch), `Alpha`, `BlackWhite`, `Grayscale601`, `Grayscale709`, channel filters (`RedChannel` / `GreenChannel` / `BlueChannel`), `Sepia`, `Kodachrome`, `Lomograph` / `LomographMatrix`, `Polaroid` / `PolaroidMatrix`, color-blindness sims (`Achromatomaly` / `Achromatopsia`, `Deuteranomaly` / `Deuteranopia`, `Protanomaly` / `Protanopia`, `Tritanomaly` / `Tritanopia`) |
 | Convolution | `BoxBlur`, `Sharpen`, `SharpenLess`, `Emboss`, `SobelEmboss`, `Prewitt`, `Scharr`, `Kirsch`, `Kayyali`, `Robinson`, `RobertsCross`, `LaplaceEdgeDetection`, `LaplacianOfGaussianEdgeDetector` |
-| Drawing | `Line`, `DrawRectangle`, `Ellipse`, `Polygon`, `Polyline`, `FloodFill`, `DrawText` (+ `BitmapFont`) |
-| Effects | `Invert`, `Posterize`, `Solarize`, `Pixelate`, `Noise`, `FilmGrain`, `Jitter`, `Replace`, `SinWave`, `Pointillism`, `Turbulence`, `Duotone`, `Colorize`, `MotionBlur`, `ShadowsHighlights`, `OilPaint`, `RowShift`, `SaltAndPepper`, `LumaNoise`, YCbCr (`ChromaBleed`, `ChromaNoise`, `LumaSharpen`, `ChromaSubsample`), gradients (`LinearGradient`, `RadialGradient`, `GradientMap` over a `ColorGradient`) |
+| Drawing | `Line`, `DrawRectangle`, `Ellipse`, `Polygon`, `Polyline`, `FloodFill`, `DrawText` (+ `BitmapFont`, bundled `BitmapFonts.Classic8x8` / `BitmapFonts.SevenSegment`), `DrawSevenSegment` |
+| Effects | `Invert`, `Posterize`, `Solarize`, `Pixelate`, `Noise`, `FilmGrain`, `Jitter`, `Replace`, `SinWave`, `Pointillism`, `Turbulence`, `Duotone`, `Colorize`, `MotionBlur`, `ShadowsHighlights`, `OilPaint`, `RowShift`, `SaltAndPepper`, `LumaNoise`, print textures (`DustAndScratches`, `PaperTexture`, `Toner`), YCbCr (`ChromaBleed`, `ChromaNoise`, `LumaSharpen`, `ChromaSubsample`), gradients (`LinearGradient`, `RadialGradient`, `GradientMap` over a `ColorGradient`) |
 | Morphology | `Dilate`, `Erode`, `MorphOpen`, `MorphClose` |
 | Normalization | `Equalize`, `AdaptiveEqualize`, `StretchContrast`, `Logarithm`, `Gamma`, `Levels`, `Curves`, `ChannelCurves`, `Lut3D` (`.cube` via `Lut3D.FromCube`), `Exposure`, `SoftClip` |
-| Overlays | `Blend` (+ `BlendMode`: Normal, Multiply, Screen, Overlay, SoftLight, Lighten, Darken, Add, ColorDodge, ColorBurn, HardLight, Difference, Color, Luminosity; `BlendOverlaySizing`: Stretch / Fit / Cover), `Glow`, `Vignette` |
+| Overlays | `Blend` (+ `BlendMode`: Normal, Multiply, Screen, Overlay, SoftLight, Lighten, Darken, Add, ColorDodge, ColorBurn, HardLight, Difference, Color, Luminosity; `BlendOverlaySizing`: Stretch / Fit / Cover), `Glow`, `Vignette`, `Spotlight`, `MaskedFilter` (+ `Mask`) |
 | Pipelines | `GaussianBlur`, `CannyEdgeDetection`, `EdgeDetect`, `BumpMap`, `NormalMap`, `Polaroid`, `Lomograph` |
 | Quantize | `Quantize` — adaptive (`colorCount`) or fixed palette (`IReadOnlyList<Color>`, optional `useLab`, `serpentine`). `DitherMethod`: None, Bayer2x2 / 4x4 / 8x8, BlueNoise, FloydSteinberg, Atkinson, JarvisJudiceNinke, Stucki, Sierra, SierraLite |
 | Resampling | `Resize`, `ResizeCanvas`, `Crop`, `Flip`, `Rotate`, `AffineScale` (affine; prefer `Resize`), `Skew`, `Perspective`, `Translate`, `AffineTransformation`, `LensDistortion` (barrel `+` / pincushion `−`), `DisplacementMap`. Kernels via `ResamplingFilter` enum (concrete kernel types are internal). |

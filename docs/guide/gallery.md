@@ -36,9 +36,9 @@ See the [filters catalog](./filters) for APIs.
 
 <figure><img src="/gallery/filters/GreenChannel.png" alt="GreenChannel" loading="lazy" /><figcaption><code>GreenChannel</code></figcaption></figure>
 
-<figure><img src="/gallery/filters/Greyscale601.png" alt="Grayscale601" loading="lazy" /><figcaption><code>Grayscale601</code></figcaption></figure>
+<figure><img src="/gallery/filters/Grayscale601.png" alt="Grayscale601" loading="lazy" /><figcaption><code>Grayscale601</code></figcaption></figure>
 
-<figure><img src="/gallery/filters/Greyscale709.png" alt="Grayscale709" loading="lazy" /><figcaption><code>Grayscale709</code></figcaption></figure>
+<figure><img src="/gallery/filters/Grayscale709.png" alt="Grayscale709" loading="lazy" /><figcaption><code>Grayscale709</code></figcaption></figure>
 
 <figure><img src="/gallery/filters/Hue-180.png" alt="Hue-180" loading="lazy" /><figcaption><code>Hue-180</code></figcaption></figure>
 
@@ -138,7 +138,7 @@ See the [filters catalog](./filters) for APIs.
 
 <figure><img src="/gallery/filters/Invert.png" alt="Invert" loading="lazy" /><figcaption><code>Invert</code></figcaption></figure>
 
-<figure><img src="/gallery/filters/Pixellate-10.png" alt="Pixelate-10" loading="lazy" /><figcaption><code>Pixelate-10</code></figcaption></figure>
+<figure><img src="/gallery/filters/Pixelate-10.png" alt="Pixelate-10" loading="lazy" /><figcaption><code>Pixelate-10</code></figcaption></figure>
 
 <figure><img src="/gallery/filters/Pointillism.png" alt="Pointillism" loading="lazy" /><figcaption><code>Pointillism</code></figcaption></figure>
 
@@ -262,9 +262,9 @@ See the [filters catalog](./filters) for APIs.
 
 <figure><img src="/gallery/filters/Pipeline-Polaroid-Brightness.png" alt="Pipeline-Polaroid-Brightness" loading="lazy" /><figcaption><code>Pipeline-Polaroid-Brightness</code></figcaption></figure>
 
-<figure><img src="/gallery/filters/Pipeline-RC-Greyscale.png" alt="Pipeline-RC-Greyscale" loading="lazy" /><figcaption><code>Grayscale</code> (asset <code>Pipeline-RC-Greyscale</code>)</figcaption></figure>
+<figure><img src="/gallery/filters/Pipeline-RC-Grayscale.png" alt="Grayscale" loading="lazy" /><figcaption><code>Grayscale</code></figcaption></figure>
 
-<figure><img src="/gallery/filters/Poloroid.png" alt="Poloroid" loading="lazy" /><figcaption><code>Poloroid</code></figcaption></figure>
+<figure><img src="/gallery/filters/Polaroid.png" alt="Polaroid" loading="lazy" /><figcaption><code>Polaroid</code></figcaption></figure>
 
 </div>
 
@@ -366,7 +366,7 @@ See the [filters catalog](./filters) for APIs.
 
 <figure><img src="/gallery/filters/Rotate-45.png" alt="Rotate-45" loading="lazy" /><figcaption><code>Rotate-45</code></figcaption></figure>
 
-<figure><img src="/gallery/filters/Scale.png" alt="AffineScale" loading="lazy" /><figcaption><code>AffineScale</code> (gallery asset still named Scale)</figcaption></figure>
+<figure><img src="/gallery/filters/AffineScale.png" alt="AffineScale" loading="lazy" /><figcaption><code>AffineScale</code></figcaption></figure>
 
 <figure><img src="/gallery/filters/Skew-45-80.png" alt="Skew-45-80" loading="lazy" /><figcaption><code>Skew-45-80</code></figcaption></figure>
 
@@ -384,7 +384,7 @@ See the [filters catalog](./filters) for APIs.
 
 <figure><img src="/gallery/filters/DrawingLine.png" alt="DrawingLine" loading="lazy" /><figcaption><code>DrawingLine</code></figcaption></figure>
 
-<figure><img src="/gallery/filters/DrawingRectangle.png" alt="DrawRectangle" loading="lazy" /><figcaption><code>DrawRectangle</code> (asset <code>DrawingRectangle</code>)</figcaption></figure>
+<figure><img src="/gallery/filters/DrawRectangle.png" alt="DrawRectangle" loading="lazy" /><figcaption><code>DrawRectangle</code></figcaption></figure>
 
 <figure><img src="/gallery/filters/Fill-Purple.png" alt="Fill-Purple" loading="lazy" /><figcaption><code>Fill-Purple</code></figcaption></figure>
 
