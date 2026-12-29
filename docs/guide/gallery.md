@@ -214,6 +214,10 @@ See the [filters catalog](./filters) for APIs.
 
 <figure><img src="/gallery/filters/Threshold.png" alt="Threshold" loading="lazy" /><figcaption><code>Threshold</code></figcaption></figure>
 
+<figure><img src="/gallery/filters/Monochrome.png" alt="Monochrome" loading="lazy" /><figcaption><code>Monochrome</code> Atkinson</figcaption></figure>
+
+<figure><img src="/gallery/filters/Monochrome-Bayer4.png" alt="Monochrome-Bayer4" loading="lazy" /><figcaption><code>Monochrome</code> Bayer4x4</figcaption></figure>
+
 </div>
 
 ## Arithmetic

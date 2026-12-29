@@ -8,7 +8,7 @@ On `IImageProcessingContext`:
 
 `Apply`, `Resize`, `Rotate`, `Crop`, `Flip`, `Invert`, `Brightness`, `Contrast`, `Gamma`, `Grayscale`, `GaussianBlur`, `Sharpen`, `Threshold`, `DrawRectangle`, `DrawEllipse`
 
-Extensions: `Grayscale601`, `BlackWhite`, `RedChannel` / `GreenChannel` / `BlueChannel`, `ColorMatrix`, `Replace`, `Threshold(color1, color2, t)`, `BoxBlur`, `Saturation`, `Hue`, `Dilate`, `Erode`, `MorphOpen`, `MorphClose`, `Noise`, `FilmGrain`, `Pixelate`, `Sepia`, `Emboss`, `SobelEmboss`, `StretchContrast`, `Equalize`, `AdaptiveEqualize`, `Logarithm`, `Levels`, `Curves`, `Alpha`, `KelvinTint`, `Tint`, `WhiteBalance`, `AutoWhiteBalance`, `Kodachrome`, `Polaroid`, `Lomograph`, `Median`, `Kuwahara`, `SnnBlur`, `Unsharp`, `Posterize`, `Solarize`, `Jitter`, `Glow`, `Vignette`, `Blend` (optional `BlendMode`), `AdaptiveThreshold`, `Canny`, `EdgeDetect`, `Duotone`, `Colorize`, `MotionBlur`, `ShadowsHighlights`, `OilPaint`, `Quantize`, `DrawLine`, `DrawPolygon`, `DrawPolyline`, `FloodFill`, `DrawText`, `DrawImage`, `Skew`, `Perspective`, `Translate`, `ResizeCanvas`, `ResizeFit`, `ResizeFitMaxEdge`, `ResizeCover`, `ResizePad`, `CropToAspect`, `ChromaBleed`, `ChromaNoise`, `LumaSharpen`, `ChromaSubsample`, `LinearGradient`, `RadialGradient`, `GradientMap`, `ChannelCurves`, `Lut3D`, `Exposure`, `SoftClip`, `LensDistortion`, `RowShift`, `DisplacementMap`, `Bilateral`, `SaltAndPepper`, `LumaNoise`, `Spotlight`, `Apply(filter, mask)`, `DustAndScratches`, `PaperTexture`, `Toner`, `DrawSevenSegment`
+Extensions: `Grayscale601`, `BlackWhite`, `RedChannel` / `GreenChannel` / `BlueChannel`, `ColorMatrix`, `Replace`, `Threshold(color1, color2, t)`, `Monochrome`, `BoxBlur`, `Saturation`, `Hue`, `Dilate`, `Erode`, `MorphOpen`, `MorphClose`, `Noise`, `FilmGrain`, `Pixelate`, `Sepia`, `Emboss`, `SobelEmboss`, `StretchContrast`, `Equalize`, `AdaptiveEqualize`, `Logarithm`, `Levels`, `Curves`, `Alpha`, `KelvinTint`, `Tint`, `WhiteBalance`, `AutoWhiteBalance`, `Kodachrome`, `Polaroid`, `Lomograph`, `Median`, `Kuwahara`, `SnnBlur`, `Unsharp`, `Posterize`, `Solarize`, `Jitter`, `Glow`, `Vignette`, `Blend` (optional `BlendMode`), `AdaptiveThreshold`, `Canny`, `EdgeDetect`, `Duotone`, `Colorize`, `MotionBlur`, `ShadowsHighlights`, `OilPaint`, `Quantize`, `DrawLine`, `DrawPolygon`, `DrawPolyline`, `FloodFill`, `DrawText`, `DrawImage`, `Skew`, `Perspective`, `Translate`, `ResizeCanvas`, `ResizeFit`, `ResizeFitMaxEdge`, `ResizeCover`, `ResizePad`, `CropToAspect`, `ChromaBleed`, `ChromaNoise`, `LumaSharpen`, `ChromaSubsample`, `LinearGradient`, `RadialGradient`, `GradientMap`, `ChannelCurves`, `Lut3D`, `Exposure`, `SoftClip`, `LensDistortion`, `RowShift`, `DisplacementMap`, `Bilateral`, `SaltAndPepper`, `LumaNoise`, `Spotlight`, `Apply(filter, mask)`, `DustAndScratches`, `PaperTexture`, `Toner`, `DrawSevenSegment`
 
 ```csharp
 image.Mutate(ctx => ctx
@@ -58,7 +58,7 @@ Base / helper types (`*FilterBase`, `ColorMatrix`, `ConvolutionFilter`, …) are
 | Category | Filters |
 |----------|---------|
 | Arithmetic | `Add`, `Subtract`, `Multiplication`, `Division`, `Modulo`, `And`, `Or`, `Xor` |
-| Binary | `Threshold`, `AdaptiveThreshold`, `NonMaximalSuppression` |
+| Binary | `Threshold`, `AdaptiveThreshold`, `NonMaximalSuppression`, `Monochrome` (1-bit Rec. 709 luma; default Atkinson; unreleased on `master`) |
 | Color | `Brightness`, `Contrast`, `Gamma`, `Hue`, `Saturation`, `KelvinTint` (Helland illuminant tint; not WB), `Tint` (green↔magenta), `WhiteBalance`, `AutoWhiteBalance` (GrayWorld / WhitePatch), `Alpha`, `BlackWhite`, `Grayscale601`, `Grayscale709`, channel filters (`RedChannel` / `GreenChannel` / `BlueChannel`), `Sepia`, `Kodachrome`, `Lomograph` / `LomographMatrix`, `Polaroid` / `PolaroidMatrix`, color-blindness sims (`Achromatomaly` / `Achromatopsia`, `Deuteranomaly` / `Deuteranopia`, `Protanomaly` / `Protanopia`, `Tritanomaly` / `Tritanopia`) |
 | Convolution | `BoxBlur`, `Sharpen`, `SharpenLess`, `Emboss`, `SobelEmboss`, `Prewitt`, `Scharr`, `Kirsch`, `Kayyali`, `Robinson`, `RobertsCross`, `LaplaceEdgeDetection`, `LaplacianOfGaussianEdgeDetector` |
 | Drawing | `Line`, `DrawRectangle`, `Ellipse`, `Polygon`, `Polyline`, `FloodFill`, `DrawText` (+ `BitmapFont`, bundled `BitmapFonts.Classic8x8` / `BitmapFonts.SevenSegment`), `DrawSevenSegment` |
@@ -73,6 +73,8 @@ Base / helper types (`*FilterBase`, `ColorMatrix`, `ConvolutionFilter`, …) are
 | Smoothing | `Median`, `Kuwahara`, `SnnBlur`, `Bilateral` |
 
 Drawing via fluent API today: `DrawRectangle` / `DrawEllipse` / `DrawLine` / `DrawPolygon` / `DrawPolyline` / `FloodFill` / `DrawText` / `DrawImage`. Fill color alpha is composited; stroke width 1 is Xiaolin Wu AA; thicker strokes use a soft circular brush; ellipse edges are AA’d (polygon fills stay hard-edged). `DrawText` renders a `BitmapFont` loaded from BDF (`BitmapFont.FromBdf`) or a fixed-grid glyph atlas.
+
+`Monochrome(dither?, threshold?, ink?, paper?, strength?, serpentine?)` is the classic 1-bit look: Rec. 709 luma, then ink/paper (defaults black/white). Default dither is Atkinson (Mac 1-bit). `DitherMethod.None` is a hard luma cut; Bayer / blue-noise use a full-range luma threshold (`strength` default 1). Alpha is preserved. `Quantize` to a two-color palette (including Retro `Palettes.Mono2`) is an RGB snap, so bright green can go black. Unreleased on `master` until the next tag.
 
 Full sources: [`Filters/`](https://github.com/chromafx/chromafx/tree/master/src/ChromaFx.Processing/Filters) in the library repo. Visual samples: [filter gallery](./gallery).
 
@@ -130,7 +132,7 @@ Opt-in [`ChromaFx.Retro`](./packages) is **not** in the meta-package. After `dot
 
 Alpha is preserved on palette snaps. Optional ordered dither: Core `OrderedDitherMethod.None` (default), `Bayer2x2`, `Bayer4x4`, `Bayer8x8`, `BlueNoise`; `strength` ~0.3–0.6 is typical (Retro bias scale ~±127.5 at strength 1; read back via `DitherStrength`). Processing `Quantize` uses `DitherMethod` (adds error diffusion: Floyd–Steinberg, Atkinson, JJN, Stucki, Sierra, Sierra Lite) with a milder ordered scale (~±32). `JpegBlocks` is a fun NxN crush, not a DCT codec.
 
-`Palettes` (`ChromaFx.Retro`) has ready-made fixed palettes for Processing `Quantize`: `Ansi16`, `Win16`, `Mac16`, `Cga16`, `Green4`, `Mono2`, `WebSafe216`.
+`Palettes` (`ChromaFx.Retro`) has ready-made fixed palettes for Processing `Quantize`: `Ansi16`, `Win16`, `Mac16`, `Cga16`, `Green4`, `Mono2`, `WebSafe216`. For classic 1-bit photos use Processing `Monochrome`, not `Quantize(Palettes.Mono2)`.
 
 ```csharp
 using ChromaFx.Core.Quantization;
@@ -153,4 +155,5 @@ image.Mutate(ctx => ctx.Warp(WarpMode.Twirl).PageCurl());
 image.Mutate(ctx => ctx.Plasma().Fire(0.7f));
 image.Mutate(ctx => ctx.Quantize(16, DitherMethod.Bayer4x4));
 image.Mutate(ctx => ctx.Quantize(Palettes.Mac16, DitherMethod.Atkinson, useLab: true));
+image.Mutate(ctx => ctx.Monochrome());
 ```

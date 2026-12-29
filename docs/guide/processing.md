@@ -44,7 +44,7 @@ Opt-in [`ChromaFx.PixelArt`](./packages) (Scale2x / Scale3x / Hq2x–4x / CleanE
 
 ## Retro
 
-Adaptive palette: `Quantize(maxColors, dither?)` (shared Core octree; `DitherMethod` Bayer / Floyd–Steinberg). Fixed retro palettes: opt-in [`ChromaFx.Retro`](./packages) (`WebSafeQuantize`, `CgaQuantize`, … with Core `OrderedDitherMethod`) — see the [filters guide](./filters#retro-package).
+Adaptive or fixed-palette snap: `Quantize(maxColors, dither?)` / `Quantize(palette, dither?)` (shared Core octree; `DitherMethod` ordered + error diffusion). Classic 1-bit: `Monochrome()` (Rec. 709 luma, default Atkinson; unreleased on `master`). Fixed retro palettes: opt-in [`ChromaFx.Retro`](./packages) (`WebSafeQuantize`, `CgaQuantize`, … with Core `OrderedDitherMethod`) — see the [filters guide](./filters#retro-package).
 
 ## Terminal & HTML art
 

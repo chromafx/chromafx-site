@@ -20,7 +20,7 @@ Meta `ChromaFx` and opt-in packs (**PixelArt** / **Retro** / **Native** / **Text
 
 Built-in `FormatBase` / `*Format`, Core `Octree` / `OrderedDither` / `Palette`, `Numerics.Distance`, resampling kernel types, and `PixelArt2xHelpers` are **internal** — use the registry, fluent `Quantize` / Retro palettes, `ResamplingFilter` on `Resize` / `AffineScale`, and PixelArt fluent / typed filters.
 
-**Dither enums (intentional split):** Processing adaptive `Quantize` uses `DitherMethod` (Bayer + Floyd–Steinberg). Retro fixed-palette filters use Core `OrderedDitherMethod` (ordered only). Do not treat them as interchangeable.
+**Dither enums (intentional split):** Processing `Quantize` and `Monochrome` use `DitherMethod` (ordered Bayer / blue-noise plus error diffusion, including Atkinson). Retro fixed-palette filters use Core `OrderedDitherMethod` (ordered only). Do not treat them as interchangeable.
 
 | Package | Role | NuGet |
 |---------|------|-------|

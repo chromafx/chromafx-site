@@ -30,7 +30,7 @@ Output: `docs/.vitepress/dist` (Cloudflare Pages build output directory).
 4. Do not add GitHub Pages workflows or a `CNAME` file — hosting is Cloudflare-only.
 5. Describe what is on NuGet now. Canonical public version + package layout + SemVer lives in `guide/packages.md` — sync it with the library `CHANGELOG.md` when a tag ships (also library README Status + org profile; see workspace `AGENTS.md`). Getting-started / formats link to packages instead of repeating the freeze narrative. Features only in library `CHANGELOG` **Unreleased** (or untagged master) use an Unreleased tip — do not imply they are on the current NuGet line.
 6. New guide pages need a `sidebar` entry in `docs/.vitepress/config.ts`.
-7. Dither APIs: Processing adaptive quantize uses `DitherMethod`; Retro fixed palettes use Core `OrderedDitherMethod`. Do not document the removed `QuantizeDitherMethod` / `RetroDitherMethod` names.
+7. Dither APIs: Processing `Quantize` and `Monochrome` use `DitherMethod`; Retro fixed palettes use Core `OrderedDitherMethod`. Do not document the removed `QuantizeDitherMethod` / `RetroDitherMethod` names.
 
 ## Where to look
 
